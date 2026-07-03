@@ -1,9 +1,10 @@
 ---
 name: learn-or-delegate
 description: >-
-  Learn vs delegate; gate steps on quizzes; read/append docs/learning-log.md.
-  Use for katas, engine onboarding, user says done/next, or any hands-on learning.
-  Complements always-on rule learning-mentor.mdc.
+  Learn vs delegate; goal-first guidance (no upfront micro-steps); gate steps on
+  quizzes; read/append docs/learning-log.md. Use for katas, engine onboarding,
+  user says done/next/hint/stuck, or any hands-on learning. Complements
+  always-on rule learning-mentor.mdc.
 ---
 
 # Learn or delegate
@@ -37,6 +38,39 @@ Picking a kata ID is **not** delegation.
 | Use vague terms ("object instance") | Hides the model |
 | Vague or jargon quizzes with no payoff | Use plain language; question must teach or gate a real decision |
 | Dump spec implementation before user designs (audio graph, scene modularity) | Steals the architecture lesson — ask their stab, then compare |
+| Micro-steps, numbered recipes, or near copy-paste blocks **before** user tries | Steals the problem — they solve first; expand only when asked or stuck |
+
+---
+
+## Goal-first guidance (Learn mode default)
+
+User solves most of the work. Agent sets direction, not a tutorial script.
+
+### Each new step — give only:
+
+1. **Goal** — what "done" looks like (1–2 sentences). Tie to kata log **Next** when relevant.
+2. **Just enough context** — why it matters; correct term; **one** novel API or engine hook if they'd otherwise grep blind (e.g. *inverse of `_map_range` → `inverse_lerp`*). No implementation recipe.
+3. **Stop** — *your turn; say **done** when ready, or **hint** / **stuck** if you want more.*
+
+### Do NOT upfront (unless they ask or hint ladder exhausted)
+
+- Numbered micro-steps ("1. Add `@onready`… 2. In `_ready()`…")
+- Near-complete code blocks for the task they're solving
+- Inspector click-by-click unless they're stuck on *where* in the editor
+
+Naming a function or file is fine. Writing their function for them is not.
+
+### Hint ladder (only after *hint*, *stuck*, *how*, *show me*, or a failed verify)
+
+1. **Nudge** — concept or direction, still no paste
+2. **Anchor** — which script/scene/signal; one constraint they might miss
+3. **Specific** — micro-steps or a small snippet **only here**, or when they say *just tell me* / *delegate*
+
+*"Just tell me"* and **delegate** skip the ladder — give the answer or implement.
+
+### After *done* (unchanged rigor)
+
+Read files → pass/fail aloud → quiz **only if** it gates a real gap. Wrong verify → hint tier 1, not a full rewrite dumped unprompted.
 
 ---
 
@@ -53,12 +87,12 @@ Picking a kata ID is **not** delegation.
 
 ## Ruthless guidance loop
 
-1. **Teach** — correct term, limits, why (short).
-2. **Challenge** — 1–2 questions or explain-back; for **system layout** (audio buses, reusable scenes), user's design stab **before** the spec answer.
-3. **Hands-on** — one editor step for the user.
-4. **Done** → agent **reads files**, reports checklist, **another challenge** before next step.
+1. **Goal** — outcome + minimal context ([goal-first guidance](#goal-first-guidance-learn-mode-default)); user implements.
+2. **Stuck?** — hint ladder; never jump to copy-paste on first ask unless they said *just tell me*.
+3. **Done** → agent **reads files**, reports pass/fail.
+4. **Challenge** — explain-back or quiz **after** their stab when it catches a real gap; for **system layout**, their design stab **before** you confirm the spec.
 
-Cleanup (revert overrides, etc.) in the **same** step as the replacement — user performs in editor.
+Cleanup (revert overrides, etc.) belongs in the **same** goal statement as the replacement when you eventually nudge it — not a buried later sub-step.
 
 ---
 
