@@ -1,0 +1,29 @@
+---
+description: Godot 4.x GDScript typing conventions for kata projects
+globs: katas/godot/**/*.gd
+alwaysApply: false
+---
+
+# Godot typing (katas)
+
+Godot 4.x katas only — not Unity or Unreal.
+
+## Baseline (from `01_evening_news`)
+
+- Type every function parameter and return (`func _map_range(range: Vector2, fraction: float) -> float:`).
+- Type `@onready var` with engine classes (`AudioEffectAmplify`, `AudioEffectBandPassFilter`, etc.).
+- Use `const` with explicit types for lookup tables and shared ranges.
+- Prefer typed collections where the value shape is fixed (`const RANGES := { ... }` with `Vector2` values).
+
+## Signals
+
+- Handler names: `_on_<source>_<signal_name>` in `snake_case` (e.g. `_on_bandpass_value_changed`).
+- When adding custom signals, document emit payload types in the declaring script.
+
+## Expand as katas grow
+
+Fill these when the next kata introduces the pattern — do not invent rules ahead of real code:
+
+- `@export` variables — always typed
+- `class_name` — PascalCase, one primary responsibility per script
+- Hot paths — avoid untyped `Variant` and dynamic dispatch where a typed API exists

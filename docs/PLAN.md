@@ -23,9 +23,9 @@ No shared local directories. Graduated katas ship to GameLauncher through the ma
 ```text
 /
 ├── .cursor/
-│   ├── rules/               # Always-on agent rules (learning-mentor, git-branches)
+│   ├── rules/               # Agent rules (learning-mentor, git-branches always-on; godot-typing glob-scoped)
 │   └── skills/              # Agent skills (github-gh-cli, kata-gym-level, learn-or-delegate, …)
-├── .cursorrules             # Public Cursor persona (not created yet)
+├── .cursorrules             # Optional root persona — mentor lives in .cursor/rules/ instead
 ├── .gitignore
 ├── README.md                # Public repo overview
 ├── docs/
@@ -151,6 +151,6 @@ Promote this block to root `.cursorrules` when the first kata lands in `katas/`.
 
 ## Current status
 
-- **Done:** three incubator specs, `katas/` structure (godot / unity / unrealengine), `art_assets/` stubs, `github-gh-cli` skill, this plan.
-- **Not started:** all `katas/<engine>/*` projects, `.cursorrules`, `art_assets` content, GameLauncher manifest entries for git-gud katas.
+- **Done:** three incubator specs, `katas/` structure (godot / unity / unrealengine), `art_assets/` stubs, `github-gh-cli` skill, modular `.cursor/rules/` (`learning-mentor`, `git-branches`, `godot-typing`), this plan.
+- **Not started:** remaining `katas/<engine>/*` projects beyond active work, `art_assets` content, GameLauncher manifest entries for git-gud katas.
 - **Next:** user picks which incubator spec to graduate — plan gym/level, then scaffold `katas/<engine>/NN_<name>/`.
