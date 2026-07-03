@@ -35,3 +35,21 @@ func _map_range(range: Vector2, fraction: float) -> float:
 	if not is_equal_approx(f, fraction):
 		print("Warning: clamp applied")
 	return lerpf(range.x, range.y, f)
+	
+func _unmap_range(range: Vector2, value: float) -> float:
+	var f = clamp(value, range.x, range.y)
+	if not is_equal_approx(f, value):
+		print("Warning: clamp applied")
+	return inverse_lerp(range.x, range.y, f)
+
+@onready var bandpassSlider: HSlider = $BandpassSlider
+@onready var amplifySlider: HSlider = $AmplifySlider
+@onready var pannerSlider: HSlider = $PannerSlider
+
+func _initialize_sliders() -> void:
+	bandpassSlider.value = _unmap_range(RANGES["bandpass_hz"], bandpass.cutoff_hz)
+	amplifySlider.value = _unmap_range(RANGES["amp_db"], amplify.volume_db)
+	pannerSlider.value = _unmap_range(RANGES["pan"], panner.pan)
+
+func _ready() -> void:
+	_initialize_sliders()

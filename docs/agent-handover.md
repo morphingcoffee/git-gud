@@ -1,12 +1,12 @@
 # Agent handover
 
-Updated: 2026-07-03 · branch: `01-evening-news`
+Updated: 2026-07-04 · branch: `01-evening-news`
 
 ## Active workstream
 
 - Kata: 01_evening_news (gym — dsp_bench)
 - Mode: Learn
-- Next: sync slider defaults from bus FX on load; then CanvasLayer for dev sliders or 3D knobs
+- Next: CanvasLayer for dev sliders on gym (or 3D knobs)
 
 ## This chat was doing
 
@@ -15,7 +15,7 @@ Updated: 2026-07-03 · branch: `01-evening-news`
 ## Resume here
 
 - Boot → gym; `crt.tscn` in `dsp_bench.tscn`; Bench → Amplify → BandPass → Panner wired.
-- `crt.gd`: three 0–1 sliders → `volume_db`, `cutoff_hz`, `pan` via `_map_range`.
+- `crt.gd`: three 0–1 sliders → `volume_db`, `cutoff_hz`, `pan` via `_map_range`; `_ready()` syncs sliders from bus FX via `_unmap_range`.
 - Index: [`docs/learning-log.md`](learning-log.md) · kata log: [`katas/godot/01_evening_news/learning-log.md`](../katas/godot/01_evening_news/learning-log.md)
 - Plan: [`docs/PLAN.md`](PLAN.md)
 
@@ -28,4 +28,4 @@ Updated: 2026-07-03 · branch: `01-evening-news`
 
 ## Rollover note
 
-(empty)
+Slider init done — **start a new chat** for CanvasLayer / 3D knobs. Handover loads automatically. Branch: `01-evening-news` · Next: CanvasLayer on gym.
