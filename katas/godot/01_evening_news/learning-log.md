@@ -9,7 +9,7 @@
 | Boot + gym | boot → gym; `crt.tscn` instanced in `dsp_bench.tscn` (camera gym-only) |
 | Audio | `audio/` + attribution; `Bench` → Amplify → BandPass → Panner |
 | CRT + DSP | `crt.gd` — three 0–1 sliders → `volume_db`, `cutoff_hz`, `pan` via `_map_range` |
-| Slider init | `_ready()` — `_unmap_range` / `inverse_lerp` syncs sliders from bus FX on load |
+| Slider init | `_ready()` — `_unmap_range` syncs sliders from bus FX; `set_value_no_signal` avoids init `value_changed` |
 
 ## Near future (not blocking)
 
@@ -28,6 +28,7 @@
 - Bus = isolated FX chain.
 - `get_bus_effect()` → type hint for autocomplete.
 - Slider init: bus FX = source of truth; `_unmap_range` mirrors `_map_range`.
+- `Range.value =` in script emits `value_changed`; init uses `set_value_no_signal`.
 - Stale signal connections persist in `.tscn` until disconnected in editor.
 
 ---

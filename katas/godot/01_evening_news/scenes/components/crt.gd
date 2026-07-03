@@ -47,9 +47,9 @@ func _unmap_range(range: Vector2, value: float) -> float:
 @onready var pannerSlider: HSlider = $PannerSlider
 
 func _initialize_sliders() -> void:
-	bandpassSlider.value = _unmap_range(RANGES["bandpass_hz"], bandpass.cutoff_hz)
-	amplifySlider.value = _unmap_range(RANGES["amp_db"], amplify.volume_db)
-	pannerSlider.value = _unmap_range(RANGES["pan"], panner.pan)
+	bandpassSlider.set_value_no_signal(_unmap_range(RANGES["bandpass_hz"], bandpass.cutoff_hz))
+	amplifySlider.set_value_no_signal(_unmap_range(RANGES["amp_db"], amplify.volume_db))
+	pannerSlider.set_value_no_signal(_unmap_range(RANGES["pan"], panner.pan))
 
 func _ready() -> void:
 	_initialize_sliders()

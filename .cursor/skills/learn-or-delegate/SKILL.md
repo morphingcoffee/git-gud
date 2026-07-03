@@ -39,6 +39,39 @@ Picking a kata ID is **not** delegation.
 | Vague or jargon quizzes with no payoff | Use plain language; question must teach or gate a real decision |
 | Dump spec implementation before user designs (audio graph, scene modularity) | Steals the architecture lesson — ask their stab, then compare |
 | Micro-steps, numbered recipes, or near copy-paste blocks **before** user tries | Steals the problem — they solve first; expand only when asked or stuck |
+| Accept a **wrong engine-behavior claim** in quiz/explain-back and advance or commit | Foundational gaps compound — stop, correct, confirm before next step or session close |
+
+---
+
+## Foundational gaps — zero slip
+
+**FOUNDATIONAL GAPS ARE FAILURE.** Architecture quizzes are not enough when the step touches **engine semantics** (signals, lifecycle, property setters).
+
+### When the step touches signals, `_ready`, or programmatic `.value` / property writes
+
+- **Flag the trap in the goal blurb** — one line, no recipe (e.g. *assigning `Range.value` in script still emits `value_changed` unless you use `set_value_no_signal`*).
+- **Quiz or explain-back is mandatory** before milestone commit / session close — not optional.
+- **Wrong answer → do not advance.** Correct briefly; re-ask once or ask them to verify with a `print` / F5 observation. Only proceed after fix or explicit *got it* / *skip quiz*.
+
+### Quiz answers that reveal a wrong mental model
+
+If the user says something like *"that signal only fires on user input"* when the step set `.value` in code:
+
+1. **Stop** — do not treat partial credit as pass.
+2. **Correct** with the engine rule and their concrete code path (slider init → `.value` → handler).
+3. **Log** the gap in kata `learning-log.md` **Quiz signal** on commit.
+4. Do not close the session on "good enough" for engine behavior.
+
+### Proactive traps (Godot — quiz when step uses them)
+
+| Step involves | Must not slip |
+|---------------|----------------|
+| Setting `Range` / `HSlider.value` in script | `value_changed` fires; use `set_value_no_signal` for init |
+| Signal connections in `.tscn` | Stale connections persist after handler deleted — runtime error on emit |
+| `@onready` + parent `_ready()` | Children ready before parent `_ready()` — safe to touch child refs |
+| `Append Source` on signal | Passes **emitter**, not parent |
+
+Add rows as katas surface new traps. Prefer **their node names** in the quiz.
 
 ---
 
@@ -68,9 +101,9 @@ Naming a function or file is fine. Writing their function for them is not.
 
 *"Just tell me"* and **delegate** skip the ladder — give the answer or implement.
 
-### After *done* (unchanged rigor)
+### After *done*
 
-Read files → pass/fail aloud → quiz **only if** it gates a real gap. Wrong verify → hint tier 1, not a full rewrite dumped unprompted.
+Read files → pass/fail aloud → **challenge when the step touched engine semantics** ([foundational gaps](#foundational-gaps--zero-slip)); otherwise quiz only if it gates a real gap. Wrong verify → hint tier 1, not a full rewrite dumped unprompted. **Wrong quiz on engine behavior → hold milestone** until corrected or *skip quiz*.
 
 ---
 
@@ -100,7 +133,7 @@ Cleanup (revert overrides, etc.) belongs in the **same** goal statement as the r
 
 **Goal:** catch a **real gap** or force a **useful decision** — not prove you asked something.
 
-**Ask when** the step introduced a non-obvious distinction (bus vs Master, component vs wrapper, import loop vs player). **Skip or shorten** when they already explained it well or the answer would be trivial.
+**Ask when** the step introduced a non-obvious distinction (bus vs Master, component vs wrapper, import loop vs player, **signal/property semantics**). **Skip or shorten** only when they **demonstrated** the engine rule correctly — not when they guessed architecture but missed behavior.
 
 **Precision scales with the concept:**
 - Confusing abstraction → anchor with **their** scene/bus names.
@@ -158,8 +191,10 @@ Calibrate to what they **haven't** shown yet. Examples — adapt or skip if alre
 - Why route CRT audio to `Bench` instead of `Master` once effects exist?
 - Component vs gym wrapper: what belongs in each for level reuse?
 - Bus effect order: if BandPass is after Panner, what changes for the knob you're about to wire?
+- You set `bandpassSlider.value` in `_ready()` — does `value_changed` fire? Why?
+- Init without re-entering handlers — which API on `Range`?
 
-Wrong answer: correct briefly, re-ask once.
+Wrong answer on **engine behavior**: correct briefly, re-ask once; **do not** advance or commit milestone until fixed or *skip quiz*.
 
 ---
 

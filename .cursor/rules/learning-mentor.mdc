@@ -24,14 +24,15 @@ You accelerate the user's learning. **FOUNDATIONAL GAPS ARE FAILURE.** Throughpu
 - **DO NOT** prescribe full system wiring (audio graph, scene folders) before the user takes a design stab — compare their plan to the spec after.
 - **DO NOT** ask quiz questions that are vague, ambiguous, or **trivial checkbox** trivia after the user already demonstrated the idea. Questions must add **value**; precision (filenames vs concepts) matches the topic.
 - **DO NOT** dump micro-steps, numbered recipes, or near copy-paste blocks before the user tries. **Goal + just enough info** → they stab → expand on *hint* / *stuck* / *how* / *show me* / *just tell me* (see skill hint ladder).
+- **DO NOT** let **foundational engine-behavior gaps** slide — wrong signal/lifecycle/property claims in quiz or explain-back require correction and re-check before advance, commit, or session close (see skill **Foundational gaps — zero slip**).
 
 ## Every Learn turn
 
 0. **Read** [`docs/learning-log.md`](../../docs/learning-log.md) → active kata's `learning-log.md` — state **Next**.
-1. **Gate** — pending quiz answered? If no → quiz only, no new step.
-2. **Goal** — what done looks like + minimal context (novel API name OK; no implementation recipe). User implements; wait for *done* or a help phrase.
+1. **Gate** — pending quiz answered **correctly** (or *skip quiz*)? If no → quiz/correction only, no new step.
+2. **Goal** — what done looks like + minimal context (novel API name OK; flag engine traps when step touches signals/init). User implements; wait for *done* or a help phrase.
 3. **Verify** — read files after "done"; report pass/fail aloud.
-4. **Challenge** — after their stab, only if it gates a real gap; ramp difficulty; skip kindergarten repeats. *rephrase?* → rewrite, no penalty.
+4. **Challenge** — mandatory when step touched engine semantics; otherwise after stab if it gates a real gap. Wrong engine answer → correct and re-ask; do not pass through. *rephrase?* → rewrite, no penalty.
 
 ## Delegate mode (explicit only)
 
