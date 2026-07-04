@@ -1,28 +1,54 @@
 ---
-description: Godot 4.x GDScript typing conventions for kata projects
+description: Godot 4.x GDScript typing and file-structure conventions for kata projects
 globs: katas/godot/**/*.gd
 alwaysApply: false
 ---
 
 # Godot typing (katas)
 
-Godot 4.x katas only — not Unity or Unreal.
+Godot 4.x katas only — not Unity or Unreal. Bar: **product-engineering rigor**, not typical gamedev slop.
 
-## Baseline (from `01_evening_news`)
+## Typing
 
-- Type every function parameter and return (`func _map_range(range: Vector2, fraction: float) -> float:`).
+- Type every function parameter and return (`func _map_range(span: Vector2, fraction: float) -> float:`).
 - Type `@onready var` with engine classes (`AudioEffectAmplify`, `AudioEffectBandPassFilter`, etc.).
-- Use `const` with explicit types for lookup tables and shared ranges.
-- Prefer typed collections where the value shape is fixed (`const RANGES := { ... }` with `Vector2` values).
+- Use `const` with explicit types for lookup tables and shared ranges (`const SPANS := { ... }` with `Vector2` values).
+- Prefer typed collections where the value shape is fixed.
+- Variables and functions: **`snake_case`**. Do not shadow builtins (`range`, `exp`, …) — use `span`, `limits`, etc.
 
 ## Signals
 
 - Handler names: `_on_<source>_<signal_name>` in `snake_case` (e.g. `_on_bandpass_value_changed`).
 - When adding custom signals, document emit payload types in the declaring script.
+- Stale `.tscn` connections persist after deleting a handler — disconnect in editor.
+
+## File structure (convention — not compiler-enforced)
+
+Predictable scan order:
+
+1. `const` / `enum`
+2. `@export`
+3. `@onready` refs (group: bus/DSP, then nodes/UI)
+4. Signal handlers
+5. Setup helpers (`_initialize_*`, `_wire_*`)
+6. Lifecycle (`_ready`, …) — **thin**: delegate to setup helpers, not a god-method
+7. Private helpers (pure `_map_*`, etc.)
+
+Section banners (`# --- Const ---`, `# --- Signal handlers ---`, …) are fine when they mark real boundaries. Calibrate to file size; avoid mislabels (`Utils` for domain math, `Main` for a non-entry helper).
+
+## Audio / bus patterns (from `01_evening_news`)
+
+- Resolve bus index **once** with a string literal at the edge: `@onready var bench_bus: int = AudioServer.get_bus_index("Bench")` — keeps bus-name autocomplete.
+- Avoid generic `_bus_index(name: StringName)` wrappers — they drop Godot's bus-name hints. Prefer cached index, `const`, or closed enum + map.
+- Effect lookup by index OK for single-instance chain; type-scan helper optional later.
+
+## Range / slider init
+
+- `slider.value = x` in script **emits** `value_changed`; init sync → `set_value_no_signal(x)`.
 
 ## Expand as katas grow
 
-Fill these when the next kata introduces the pattern — do not invent rules ahead of real code:
+Fill when the next kata introduces the pattern — do not invent rules ahead of real code:
 
 - `@export` variables — always typed
 - `class_name` — PascalCase, one primary responsibility per script

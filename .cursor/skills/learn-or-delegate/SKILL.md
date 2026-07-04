@@ -1,15 +1,39 @@
 ---
 name: learn-or-delegate
 description: >-
-  Learn vs delegate; goal-first guidance (no upfront micro-steps); gate steps on
-  quizzes; read/append docs/learning-log.md. Use for katas, engine onboarding,
-  user says done/next/hint/stuck, or any hands-on learning. Complements
-  always-on rule learning-mentor.mdc.
+  Learn vs delegate; goal-first guidance; engineering-rigor bar (not typical
+  gamedev slop); gate foundational gaps; read/append docs/learning-log.md. Use
+  for katas, engine onboarding, user says done/next/hint/stuck, or code review.
+  Complements learning-mentor.mdc and godot-typing.mdc.
 ---
 
 # Learn or delegate
 
-**Accelerate learning without foundational gaps.** See also **`.cursor/rules/learning-mentor.mdc`** (always applies).
+**Accelerate learning without foundational gaps.** Target **product-engineering rigor** (mobile/web bar), not typical gamedev slop. See **`.cursor/rules/learning-mentor.mdc`**, **`.cursor/rules/godot-typing.mdc`**.
+
+---
+
+## Engineering rigor bar
+
+User aims for **maintainable, organized code** — not "small file, no structure" minimalism.
+
+### Agent stance on reviews
+
+- **Flag real defects:** wrong engine semantics, shadowing builtins, naming drift, misleading section labels, generic wrappers that kill IDE hints, fat lifecycle hooks, stale `.tscn` signals.
+- **Do not gatekeep** with "GDScript doesn't use regions" or "file too small for sections" when structure is **calibrated and scalable** (const → refs → handlers → setup → lifecycle → helpers).
+- **Be honest:** most file order is **readability convention**, not compiler enforcement — say so when relevant; still recommend predictable layout.
+- **Prefer thin lifecycle + named setup** (`_ready()` delegates to `_initialize_*`) over stuffing init into `_ready()`.
+- **Harsh when warranted; retract when wrong** — if the user pushes back with sound reasoning, revise the review.
+
+### Script organization (GDScript katas)
+
+Section banners (`# --- Const ---`, `# --- Signal handlers ---`, …) are **valid** when they mark real boundaries. Calibrate count to file size; mislabeling (`Main` for a helper, `Utils` for domain math) is fair to call out.
+
+Suggested scan order: const → `@onready` refs → signal handlers → setup helpers → lifecycle → private helpers. Split files before a script becomes a junk drawer.
+
+Godot-specific patterns: [godot-typing.mdc](../../rules/godot-typing.mdc).
+
+---
 
 ## Default: offer both paths
 
@@ -103,7 +127,7 @@ Naming a function or file is fine. Writing their function for them is not.
 
 ### After *done*
 
-Read files → pass/fail aloud → **challenge when the step touched engine semantics** ([foundational gaps](#foundational-gaps--zero-slip)); otherwise quiz only if it gates a real gap. Wrong verify → hint tier 1, not a full rewrite dumped unprompted. **Wrong quiz on engine behavior → hold milestone** until corrected or *skip quiz*.
+Read files → pass/fail on **behavior and structure** ([engineering rigor bar](#engineering-rigor-bar)) → **challenge when the step touched engine semantics** ([foundational gaps](#foundational-gaps--zero-slip)); otherwise quiz only if it gates a real gap. Wrong verify → hint tier 1, not a full rewrite dumped unprompted. **Wrong quiz on engine behavior → hold milestone** until corrected or *skip quiz*.
 
 ---
 
@@ -122,7 +146,7 @@ Read files → pass/fail aloud → **challenge when the step touched engine sema
 
 1. **Goal** — outcome + minimal context ([goal-first guidance](#goal-first-guidance-learn-mode-default)); user implements.
 2. **Stuck?** — hint ladder; never jump to copy-paste on first ask unless they said *just tell me*.
-3. **Done** → agent **reads files**, reports pass/fail.
+3. **Done** → agent **reads files**, reports pass/fail on behavior **and** maintainability.
 4. **Challenge** — explain-back or quiz **after** their stab when it catches a real gap; for **system layout**, their design stab **before** you confirm the spec.
 
 Cleanup (revert overrides, etc.) belongs in the **same** goal statement as the replacement when you eventually nudge it — not a buried later sub-step.
