@@ -21,10 +21,10 @@ var current_rotation: float = 0.0
 # --- API ---
 
 func set_fraction(fraction: float) -> void:
-	_update_rotation_absolute(lerp(MIN_ROTATION, MAX_ROTATION, fraction))
+	_update_rotation_absolute(lerp(MAX_ROTATION, MIN_ROTATION, fraction))
 
 func get_fraction() -> float:
-	return inverse_lerp(MIN_ROTATION, MAX_ROTATION, current_rotation)
+	return inverse_lerp(MAX_ROTATION, MIN_ROTATION, current_rotation)
 
 # --- Signal handlers ---
 
