@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dx1rnd0nre70u"]
+
+[ext_resource type="Script" uid="uid://bj62foyhsn7rr" path="res://scenes/components/crt/knob.gd" id="1_fcgph"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jopdb"]
+albedo_color = Color(0.41, 0.2255, 0.26854995, 1)
+metallic = 1.0
+ao_enabled = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0b5tf"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_mpa8s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_26faq"]
+metallic = 1.0
+roughness = 0.23
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fcgph"]
+
+[node name="Knob" type="MeshInstance3D" unique_id=876122294]
+transform = Transform3D(0.1, 0, 0, 0, 0.025, 0, 0, 0, 0.1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_jopdb")
+mesh = SubResource("CylinderMesh_0b5tf")
+script = ExtResource("1_fcgph")
+
+[node name="Point" type="MeshInstance3D" parent="." unique_id=1353383974]
+transform = Transform3D(0.20000002, 0, 0, 0, 1, 0, 0, 0, 0.20000002, -0.3149028, 0.6894536, 0)
+mesh = SubResource("SphereMesh_mpa8s")
+surface_material_override/0 = SubResource("StandardMaterial3D_26faq")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=143120501]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1603873283]
+shape = SubResource("CylinderShape3D_fcgph")
+
+[connection signal="input_event" from="StaticBody3D" to="." method="_on_static_body_3d_input_event"]

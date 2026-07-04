@@ -1,6 +1,6 @@
 # Learning log — 01 Evening News
 
-**Next:** 3D knobs on CRT (same fraction API) or level scaffold
+**Next:** level scaffold (Subsystem B)
 
 ## Done
 
@@ -8,12 +8,12 @@
 |------|--------|
 | Boot + gym | boot → gym; `crt.tscn` instanced in `dsp_bench.tscn` (camera gym-only) |
 | Audio | `audio/` + attribution; `Bench` → Amplify → BandPass → Panner; default bus layout in project |
-| CRT + DSP | `class_name Crt` — get/set fraction API; bus FX + `SPANS` map/unmap |
+| CRT + DSP | `class_name Crt` in `scenes/components/crt/` — get/set fraction API; bus FX + `SPANS` map/unmap |
 | Gym dev UI | `dsp_bench.gd` + `CanvasLayer`/`Control` sliders; pull init; wires to `Crt` setters |
+| 3D knobs | Reusable `knob.tscn`; drag → fraction → CRT setters; `new_state` syncs gym sliders |
 
 ## Near future (not blocking)
 
-- **3D knobs** — on CRT for level; rotation drives same fraction API as gym sliders.
 - Level button; `scenes/level/`; Subsystem B.
 
 ## Decisions

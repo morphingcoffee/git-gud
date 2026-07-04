@@ -1,13 +1,16 @@
 [gd_scene format=3 uid="uid://875pjh1u6j3b"]
 
 [ext_resource type="Script" uid="uid://bhuvf1ibt28vu" path="res://scenes/gym/dsp_bench.gd" id="1_jopdb"]
-[ext_resource type="PackedScene" uid="uid://b8a8swu33e1ca" path="res://scenes/components/crt.tscn" id="1_vcklj"]
+[ext_resource type="PackedScene" uid="uid://b8a8swu33e1ca" path="res://scenes/components/crt/crt.tscn" id="1_vcklj"]
 
 [node name="DspBench" type="Node3D" unique_id=349582346]
 script = ExtResource("1_jopdb")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1058457801]
-transform = Transform3D(1, 0, 0, 0, 0.939256, 0.3432174, 0, -0.3432174, 0.939256, 0, 1.5, 4)
+transform = Transform3D(-0.0600931, -0.34259713, 0.9375586, 0, 0.939256, 0.3432174, -0.9981928, 0.020624997, -0.05644281, 1.1642944, 0.87394834, 1.8804963)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Camera3D" unique_id=486134849]
+transform = Transform3D(0.5996185, 0.27467203, -0.7516734, -0.27467203, 0.9528355, 0.12907054, 0.75167346, 0.12907055, 0.6467827, -11.041833, 13.758168, 16.161829)
 
 [node name="CrtInstance" parent="." unique_id=365195417 instance=ExtResource("1_vcklj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 2)
@@ -20,7 +23,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="BandpassSlider" type="HSlider" parent="CanvasLayer/Control" unique_id=1647047682]
+[node name="AmplifySlider" type="HSlider" parent="CanvasLayer/Control" unique_id=2026153271]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 0
 offset_right = 200.0
@@ -28,7 +31,7 @@ offset_bottom = 16.0
 max_value = 1.0
 step = 0.01
 
-[node name="AmplifySlider" type="HSlider" parent="CanvasLayer/Control" unique_id=2026153271]
+[node name="BandpassSlider" type="HSlider" parent="CanvasLayer/Control" unique_id=1647047682]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 0
 offset_top = 17.0
@@ -46,6 +49,7 @@ offset_bottom = 50.0
 max_value = 1.0
 step = 0.01
 
-[connection signal="value_changed" from="CanvasLayer/Control/BandpassSlider" to="." method="_on_bandpass_slider_value_changed"]
+[connection signal="new_state" from="CrtInstance" to="." method="_on_crt_instance_new_state"]
 [connection signal="value_changed" from="CanvasLayer/Control/AmplifySlider" to="." method="_on_amplify_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/BandpassSlider" to="." method="_on_bandpass_slider_value_changed"]
 [connection signal="value_changed" from="CanvasLayer/Control/PannerSlider" to="." method="_on_panner_slider_value_changed"]

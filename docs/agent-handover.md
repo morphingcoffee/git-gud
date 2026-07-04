@@ -6,7 +6,7 @@ Updated: 2026-07-04 · branch: `01-evening-news`
 
 - Kata: 01_evening_news (gym — dsp_bench)
 - Mode: Learn
-- Next: 3D knobs on CRT (same fraction API) or level scaffold
+- Next: level scaffold (Subsystem B)
 
 ## This chat was doing
 
@@ -14,8 +14,7 @@ Updated: 2026-07-04 · branch: `01-evening-news`
 
 ## Resume here
 
-- `class_name Crt` — get/set fraction; bus FX + SPANS; no UI on component.
-- `dsp_bench.gd` — CanvasLayer/Control sliders; pull init; slider → `crt.set_*_fraction`.
+- `scenes/components/crt/` — Crt fraction API, three `knob.tscn` instances; `new_state` syncs gym sliders.
 - Index: [`docs/learning-log.md`](learning-log.md) · kata log: [`katas/godot/01_evening_news/learning-log.md`](../katas/godot/01_evening_news/learning-log.md)
 - Plan: [`docs/PLAN.md`](PLAN.md)
 
@@ -28,4 +27,4 @@ Updated: 2026-07-04 · branch: `01-evening-news`
 
 ## Rollover note
 
-CanvasLayer + component API done — **start a new chat** for 3D knobs or level. Handover loads automatically. Branch: `01-evening-news` · Next: 3D knobs or level scaffold.
+3D knobs done — **start a new chat** for level scaffold. Branch: `01-evening-news` · Next: level (Subsystem B).

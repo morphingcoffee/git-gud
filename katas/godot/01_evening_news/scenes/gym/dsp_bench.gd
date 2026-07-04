@@ -19,14 +19,17 @@ func _on_bandpass_slider_value_changed(value: float) -> void:
 func _on_panner_slider_value_changed(value: float) -> void:
 	crt.set_panner_fraction(value)
 
-# --- Lifecycle ---
-
-func _ready() -> void:
+func _on_crt_instance_new_state() -> void:
 	_init_hsliders()
 
-# --- Helpers ---
+# --- Setup helpers ---
 
 func _init_hsliders() -> void:
 	amplify_slider.set_value_no_signal(crt.get_amp_fraction())
 	bandpass_slider.set_value_no_signal(crt.get_bandpass_fraction())
 	panner_slider.set_value_no_signal(crt.get_panner_fraction())
+
+# --- Lifecycle ---
+
+func _ready() -> void:
+	_init_hsliders()
