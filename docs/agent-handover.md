@@ -6,26 +6,26 @@ Updated: 2026-07-04 · branch: `01-evening-news`
 
 - Kata: 01_evening_news (gym — dsp_bench)
 - Mode: Learn
-- Next: CanvasLayer for dev sliders on gym (or 3D knobs)
+- Next: 3D knobs on CRT (same fraction API) or level scaffold
 
 ## This chat was doing
 
-01 Evening News gym — CRT DSP bench (audio bus chain, slider mapping).
+01 Evening News gym — CanvasLayer dev UI, thin Crt component API, dsp_bench wiring.
 
 ## Resume here
 
-- Boot → gym; `crt.tscn` in `dsp_bench.tscn`; Bench → Amplify → BandPass → Panner wired.
-- `crt.gd`: three 0–1 sliders → `volume_db`, `cutoff_hz`, `pan` via `_map_range`; `_ready()` syncs sliders from bus FX via `_unmap_range`.
+- `class_name Crt` — get/set fraction; bus FX + SPANS; no UI on component.
+- `dsp_bench.gd` — CanvasLayer/Control sliders; pull init; slider → `crt.set_*_fraction`.
 - Index: [`docs/learning-log.md`](learning-log.md) · kata log: [`katas/godot/01_evening_news/learning-log.md`](../katas/godot/01_evening_news/learning-log.md)
 - Plan: [`docs/PLAN.md`](PLAN.md)
 
 ## Do not re-litigate
 
-- Reusable `crt.tscn`; gym is a thin wrapper.
+- Reusable `crt.tscn`; gym = thin wrapper; component API not pub/sub DTO bus for one panel.
 - `cutoff_hz` not `center_hz`; clamp warning = upstream bug signal.
 - Effect lookup by index OK for single-instance Bench chain.
 - git-gud = factory; GameLauncher = launch-only integration (no IPC yet).
 
 ## Rollover note
 
-Slider init done — **start a new chat** for CanvasLayer / 3D knobs. Handover loads automatically. Branch: `01-evening-news` · Next: CanvasLayer on gym.
+CanvasLayer + component API done — **start a new chat** for 3D knobs or level. Handover loads automatically. Branch: `01-evening-news` · Next: 3D knobs or level scaffold.

@@ -1,5 +1,7 @@
 extends Node3D
 
+class_name Crt
+
 # --- Const ---
 
 const SPANS := {
@@ -15,34 +17,39 @@ const SPANS := {
 @onready var bandpass: AudioEffectBandPassFilter = AudioServer.get_bus_effect(bench_bus, 1)
 @onready var panner: AudioEffectPanner = AudioServer.get_bus_effect(bench_bus, 2)
 
-# --- Node refs ---
+# --- State Vars ---
+@onready var _amp_data = AmpData.new(amplify.volume_db, _unmap_range(SPANS["amp_db"], amplify.volume_db))
+@onready var _bandpass_data = BandpassData.new(bandpass.cutoff_hz, _unmap_range(SPANS["bandpass_hz"], bandpass.cutoff_hz))
+@onready var _panner_data = PannerData.new(panner.pan, _unmap_range(SPANS["pan"], panner.pan))
 
-@onready var bandpass_slider: HSlider = $BandpassSlider
-@onready var amplify_slider: HSlider = $AmplifySlider
-@onready var panner_slider: HSlider = $PannerSlider
+# --- API ---
 
-# --- Signal handlers ---
+func get_amp_fraction() -> float:
+	return _amp_data.fraction
+	
+func set_amp_fraction(fraction: float) -> void:
+	var f = clamp(fraction, 0.0, 1.0)
+	var volume_db = _map_range(SPANS["amp_db"], f)
+	_amp_data = AmpData.new(volume_db, f)
+	amplify.volume_db = volume_db
+	
+func get_bandpass_fraction() -> float:
+	return _bandpass_data.fraction
+	
+func set_bandpass_fraction(fraction: float) -> void:
+	var f = clamp(fraction, 0.0, 1.0)
+	var bandpass_hz = _map_range(SPANS["bandpass_hz"], f)
+	_bandpass_data = BandpassData.new(bandpass_hz, f)
+	bandpass.cutoff_hz = bandpass_hz
 
-func _on_bandpass_value_changed(value: float) -> void:
-	bandpass.cutoff_hz = _map_range(SPANS["bandpass_hz"], value)
-
-func _on_amplify_value_changed(value: float) -> void:
-	amplify.volume_db = _map_range(SPANS["amp_db"], value)
-
-func _on_panner_value_changed(value: float) -> void:
-	panner.pan = _map_range(SPANS["pan"], value)
-
-# --- Setup helpers ---
-
-func _initialize_sliders() -> void:
-	bandpass_slider.set_value_no_signal(_unmap_range(SPANS["bandpass_hz"], bandpass.cutoff_hz))
-	amplify_slider.set_value_no_signal(_unmap_range(SPANS["amp_db"], amplify.volume_db))
-	panner_slider.set_value_no_signal(_unmap_range(SPANS["pan"], panner.pan))
-
-# --- Lifecycle ---
-
-func _ready() -> void:
-	_initialize_sliders()
+func get_panner_fraction() -> float:
+	return _panner_data.fraction
+	
+func set_panner_fraction(fraction: float) -> void:
+	var f = clamp(fraction, 0.0, 1.0)
+	var pan = _map_range(SPANS["pan"], f)
+	_panner_data = PannerData.new(pan, f)
+	panner.pan = pan
 
 # --- Helpers ---
 

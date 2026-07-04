@@ -15,30 +15,3 @@ bus = &"Bench"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=365195417]
 mesh = SubResource("BoxMesh_mpa8s")
-
-[node name="BandpassSlider" type="HSlider" parent="." unique_id=1945197942]
-custom_minimum_size = Vector2(200, 0)
-offset_right = 8.0
-offset_bottom = 16.0
-max_value = 1.0
-step = 0.01
-
-[node name="AmplifySlider" type="HSlider" parent="." unique_id=846360138]
-custom_minimum_size = Vector2(200, 0)
-offset_top = 17.0
-offset_right = 200.0
-offset_bottom = 33.0
-max_value = 1.0
-step = 0.01
-
-[node name="PannerSlider" type="HSlider" parent="." unique_id=759431224]
-custom_minimum_size = Vector2(200, 0)
-offset_top = 34.0
-offset_right = 200.0
-offset_bottom = 50.0
-max_value = 1.0
-step = 0.01
-
-[connection signal="value_changed" from="BandpassSlider" to="." method="_on_bandpass_value_changed"]
-[connection signal="value_changed" from="AmplifySlider" to="." method="_on_amplify_value_changed"]
-[connection signal="value_changed" from="PannerSlider" to="." method="_on_panner_value_changed"]

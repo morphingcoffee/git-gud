@@ -11,10 +11,19 @@ Godot 4.x katas only — not Unity or Unreal. Bar: **product-engineering rigor**
 ## Typing
 
 - Type every function parameter and return (`func _map_range(span: Vector2, fraction: float) -> float:`).
-- Type `@onready var` with engine classes (`AudioEffectAmplify`, `AudioEffectBandPassFilter`, etc.).
+- **`@onready` — when to annotate explicitly:**
+  - **`$NodePath` / `get_node()`** — infers **`Node`** only. Add **`class_name`** on the scene script, then annotate (e.g. `@onready var crt: Crt = $CrtInstance`) for API autocomplete.
+  - **Engine / built-in classes** — annotate (`AudioEffectAmplify`, `HSlider`, `int`, …).
+  - **`SomeClass.new()`** with `class_name` — infers the concrete type; `: SomeClass` optional (readable signature, not required for LSP).
+- Do **not** tell the user to annotate every `@onready` regardless of RHS — match the case above.
 - Use `const` with explicit types for lookup tables and shared ranges (`const SPANS := { ... }` with `Vector2` values).
 - Prefer typed collections where the value shape is fixed.
 - Variables and functions: **`snake_case`**. Do not shadow builtins (`range`, `exp`, …) — use `span`, `limits`, etc.
+
+## Component API (gym ↔ reusable scene)
+
+- **Component** (`crt.gd`): owns bus FX + map/unmap; expose **get/set fraction** (0–1). No knowledge of `HSlider`.
+- **Wrapper** (`dsp_bench.gd`): owns `CanvasLayer` + dev UI; **pull** init in `_ready()`; slider `value_changed` → component setters. No `await ready`, no push-init signal unless multiple listeners need it.
 
 ## Signals
 

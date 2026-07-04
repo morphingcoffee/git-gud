@@ -93,6 +93,7 @@ If the user says something like *"that signal only fires on user input"* when th
 | Setting `Range` / `HSlider.value` in script | `value_changed` fires; use `set_value_no_signal` for init |
 | Signal connections in `.tscn` | Stale connections persist after handler deleted — runtime error on emit |
 | `@onready` + parent `_ready()` | Children ready before parent `_ready()` — safe to touch child refs |
+| `$NodePath` to instanced component | Infers `Node`; use `class_name` + typed `@onready` for API autocomplete |
 | `Append Source` on signal | Passes **emitter**, not parent |
 
 Add rows as katas surface new traps. Prefer **their node names** in the quiz.
