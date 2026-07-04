@@ -25,7 +25,16 @@ Godot 4.x katas only — not Unity or Unreal. Bar: **product-engineering rigor**
 - **Component** (`crt.gd`): owns bus FX + map/unmap; expose **get/set fraction** (0–1). No knowledge of `HSlider`.
 - **Wrapper** (`dsp_bench.gd`): owns `CanvasLayer` + dev UI; **pull** init in `_ready()`; slider `value_changed` → component setters. No `await ready`, no push-init signal unless multiple listeners need it.
 
-## Signals
+### Wrapper → component reference (pick by situation)
+
+| Situation | Pattern |
+|-----------|---------|
+| Fixed 1:1 scene pair (one gym, one instanced component) | `@onready var crt: Crt = $CrtInstance` — explicit, fine |
+| Reusable wrapper script, multiple scenes, or designer wiring | `@export var crt_path: NodePath` → `@onready var crt: Crt = get_node(crt_path) as Crt` — Inspector slot |
+
+Do **not** push Inspector slots on every wrapper (ceremony). Do **not** call `$CrtInstance` wrong when the wrapper becomes a shared template — switch to `@export`.
+
+---
 
 - Handler names: `_on_<source>_<signal_name>` in `snake_case` (e.g. `_on_bandpass_value_changed`).
 - When adding custom signals, document emit payload types in the declaring script.
