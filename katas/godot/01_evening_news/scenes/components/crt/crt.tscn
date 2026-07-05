@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dx1rnd0nre70u" path="res://scenes/components/crt/knob.tscn" id="3_uvdh5"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_mpa8s"]
+size = Vector3(0.73339844, 0.83703613, 1.2296143)
 
 [node name="Crt" type="Node3D" unique_id=404698326]
 script = ExtResource("1_n23b6")
@@ -15,16 +16,17 @@ autoplay = true
 bus = &"Bench"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=365195417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.133, -0.081, 0)
 mesh = SubResource("BoxMesh_mpa8s")
 
 [node name="Knob1" parent="." unique_id=876122294 instance=ExtResource("3_uvdh5")]
-transform = Transform3D(-4.371139e-09, 0.025, 0, -0.1, -1.0927848e-09, 0, 0, 0, 0.1, 0.5128809, 0.04365775, -0.38097185)
+transform = Transform3D(-4.371139e-09, 0.025, 0, -0.1, -1.0927848e-09, 0, 0, 0, 0.1, 0.5128809, 0.04365775, -0.48306978)
 
 [node name="Knob2" parent="." unique_id=1310842892 instance=ExtResource("3_uvdh5")]
-transform = Transform3D(-4.371139e-09, 0.025, 0, -0.1, -1.0927848e-09, 0, 0, 0, 0.1, 0.5128809, -0.093519956, -0.38097185)
+transform = Transform3D(-4.371139e-09, 0.025, 0, -0.1, -1.0927848e-09, 0, 0, 0, 0.1, 0.5128809, -0.093519956, -0.48306978)
 
 [node name="Knob3" parent="." unique_id=2140887436 instance=ExtResource("3_uvdh5")]
-transform = Transform3D(-4.371139e-09, 0.025, 0, -0.1, -1.0927848e-09, 0, 0, 0, 0.1, 0.5128809, -0.24369666, -0.38097185)
+transform = Transform3D(-4.371139e-09, 0.025, 0, -0.1, -1.0927848e-09, 0, 0, 0, 0.1, 0.5128809, -0.24369666, -0.48306978)
 
 [connection signal="knob_rotated" from="Knob1" to="." method="_on_knob_rotated" flags=18]
 [connection signal="knob_rotated" from="Knob2" to="." method="_on_knob_rotated" flags=18]

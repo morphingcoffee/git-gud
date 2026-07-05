@@ -42,3 +42,4 @@ layout_mode = 2
 text = "Level"
 
 [connection signal="pressed" from="VBoxContainer/GymDspBench" to="." method="_on_gym_dsp_bench_pressed"]
+[connection signal="pressed" from="VBoxContainer/Level" to="." method="_on_level_pressed"]
