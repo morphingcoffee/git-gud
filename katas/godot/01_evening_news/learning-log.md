@@ -1,6 +1,6 @@
 # Learning log — 01 Evening News
 
-**Next:** level scaffold (Subsystem B)
+**Next:** level deviation init + win detection (Subsystem B)
 
 ## Done
 
@@ -14,11 +14,12 @@
 
 ## Near future (not blocking)
 
-- Level button; `scenes/level/`; Subsystem B.
+- Level: random starting deviation from optimal; live scrub to converge; win/exit.
 
 ## Decisions
 
 - Reusable `crt.tscn`; gym = thin wrapper; **component API** (get/set fraction) — gym UI does not live on CRT.
+- **Gate 1 revised:** live scrubbing is the level loop; Subsystem B = deviation on enter + win validation, not pre-set lockout.
 - `cutoff_hz` not `center_hz`; clamp warning = upstream bug signal.
 - Effect lookup by index OK for single-instance Bench chain; type-scan helper optional later.
 

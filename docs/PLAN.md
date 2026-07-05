@@ -70,7 +70,7 @@ Ship **level** to GameLauncher by default. Ship **gym** only if no level exists 
 
 | # | ID | Kata path | State | Technical focus |
 |---|-----|-----------|-------|-----------------|
-| 01 | `evening_news` | `katas/godot/01_evening_news` | Incubator | Audio Server DSP, band-pass filters, pre-set validation, Blender import |
+| 01 | `evening_news` | `katas/godot/01_evening_news` | Incubator | Audio Server DSP, deviation init + live tuning win, Blender import |
 | 02 | `under_ceiba_canopy` | `katas/godot/02_under_ceiba_canopy` | Incubator | `PathFollow2D`, velocity→audio telemetry, exit-guess UI |
 | 03 | `cathode_afterglow` | `katas/godot/03_cathode_afterglow` | Incubator | `RigidBody3D` throws, spatial audio collision matrix, 90s session loop |
 

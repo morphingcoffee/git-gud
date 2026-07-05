@@ -6,7 +6,7 @@ Spec: [`incubator/01_evening_news`](../../../incubator/01_evening_news/01_evenin
 |--|--|
 | **Gym verdict** | thin |
 | **Gym stations** | DSP bench (required), asset check (optional) |
-| **Level** | Pre-set validation gate + single frequency/pan puzzle |
+| **Level** | Random deviation on enter + live scrub to optimal + win detection |
 
 ## Build order
 

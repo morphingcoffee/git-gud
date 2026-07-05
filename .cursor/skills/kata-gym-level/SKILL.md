@@ -40,7 +40,7 @@ If the user has not created a project in this engine for this repo yet, follow [
 | Verdict | When |
 |---------|------|
 | **Yes** | 2+ separable subsystems (e.g. cathode: throw, rim audio, net audio, timer) |
-| **Thin** | One integrated loop but a debug/calibration scene helps (e.g. knobs without validation gate) |
+| **Thin** | One integrated loop but a debug/calibration scene helps (e.g. knobs without win/deviation logic) |
 | **Skip** | Single inseparable loop; gym would duplicate the level |
 
 Document the choice in the kata README (`katas/<engine>/NN_<name>/README.md`) with a short station list when gym applies.
@@ -76,7 +76,7 @@ Boot flow: dev picker (gym vs level) or separate export presets. Default **GameL
 
 **Agent:** before prescribing nodes/buses/wiring, ask the user's design stab; then compare to incubator spec. Do not front-load the spec answer and steal the layout decision.
 
-**Example (`01_evening_news`):** `components/crt_bench.tscn` (CRT mesh, `AudioStreamPlayer3D`, `Bus = Bench`, knobs later) → instanced in `gym/dsp_bench.tscn` and later `level/main.tscn`. Gym adds debug camera; level adds Subsystem B gate — not a second audio graph.
+**Example (`01_evening_news`):** `components/crt/` (CRT mesh, `AudioStreamPlayer3D`, `Bus = Bench`, knobs) → instanced in `gym/dsp_bench.tscn` and `level/room.tscn`. Gym adds debug camera + sliders; level adds Subsystem B (random deviation on enter, live scrub to optimal, win detection) — not a second audio graph.
 
 ---
 
@@ -107,7 +107,7 @@ If scope is unclear, ask before coding. Scope gates in the incubator spec are ha
 
 | Kata | Gym | Stations (if gym) | Level |
 |------|-----|-------------------|-------|
-| `01_evening_news` | Thin | DSP knobs/filters, no validation gate | Pre-set gate + single puzzle matrix |
+| `01_evening_news` | Thin | DSP knobs/filters, no win/deviation | Deviation on enter + live scrub to optimal |
 | `02_under_ceiba_canopy` | Yes | path visible, audio-only run, guess UI alone | canopy + listen + mark exit |
 | `03_cathode_afterglow` | Yes | throw, backboard/rim/net audio, timer | blackout + 90s composed loop |
 
