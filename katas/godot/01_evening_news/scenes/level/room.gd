@@ -25,6 +25,13 @@ var total_initial_deviation: float = 0.0
 var total_current_deviation: float = 0.0
 var won: bool = false
 
+# --- Signal handlers ---
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.keycode == Key.KEY_ESCAPE:
+		get_viewport().set_input_as_handled()
+		get_tree().change_scene_to_file("res://scenes/boot.tscn")
+
 # --- Lifecycle ---
 
 func _ready() -> void:
@@ -78,11 +85,10 @@ func _update_progress_label() -> void:
 	var progress_percentage: int = round(clamped_progress*100)
 	if (progress_percentage == 100 && !won):
 		_trigger_endgame()
-	progress_label.text = "Progress: %.2f " % progress_percentage
+	progress_label.text = "Progress: %d%%" % progress_percentage
 	
 func _trigger_endgame() -> void:
 	won = true
-	print("Game is in winning condition!")
 	win_label.visible = true
 	await get_tree().create_timer(5.0).timeout
 	get_tree().change_scene_to_file("res://scenes/boot.tscn")

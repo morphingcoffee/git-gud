@@ -33,3 +33,8 @@ func _init_hsliders() -> void:
 
 func _ready() -> void:
 	_init_hsliders()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.keycode == Key.KEY_ESCAPE:
+		get_viewport().set_input_as_handled()
+		get_tree().change_scene_to_file("res://scenes/boot.tscn")
