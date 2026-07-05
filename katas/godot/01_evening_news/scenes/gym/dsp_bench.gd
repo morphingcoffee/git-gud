@@ -35,6 +35,6 @@ func _ready() -> void:
 	_init_hsliders()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.keycode == Key.KEY_ESCAPE:
+	if event.is_action_pressed("ui_cancel") and !event.is_echo():
 		get_viewport().set_input_as_handled()
 		get_tree().change_scene_to_file("res://scenes/boot.tscn")
