@@ -10,6 +10,7 @@ resource_name = "BandPassFilter"
 resource_name = "Panner"
 
 [resource]
+bus/0/volume_db = -20.728632
 bus/1/name = &"Bench"
 bus/1/solo = false
 bus/1/mute = false
