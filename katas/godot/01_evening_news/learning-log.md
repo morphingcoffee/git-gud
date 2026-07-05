@@ -1,6 +1,6 @@
 # Learning log — 01 Evening News
 
-**Next:** level deviation init + win detection (Subsystem B)
+**Next:** gameplay feel (optimal target tuning) or Subsystem C (Blender CRT mesh)
 
 ## Done
 
@@ -11,10 +11,11 @@
 | CRT + DSP | `class_name Crt` in `scenes/components/crt/` — get/set fraction API; bus FX + `SPANS` map/unmap |
 | Gym dev UI | `dsp_bench.gd` + `CanvasLayer`/`Control` sliders; pull init; wires to `Crt` setters |
 | 3D knobs | Reusable `knob.tscn`; drag → fraction → CRT setters; `new_state` syncs gym sliders |
+| Level MVP | `room.tscn` + Subsystem B: detune on enter, progress, win label, 5s → boot |
 
 ## Near future (not blocking)
 
-- Level: random starting deviation from optimal; live scrub to converge; win/exit.
+- Blender CRT/room meshes (Subsystem C); narrative re-tune trigger (Phase 2).
 
 ## Decisions
 

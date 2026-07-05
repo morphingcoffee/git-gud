@@ -4,29 +4,28 @@ Updated: 2026-07-05 · branch: `01-evening-news`
 
 ## Active workstream
 
-- Kata: 01_evening_news (level — room)
+- Kata: 01_evening_news (level — Phase 1 MVP loop done)
 - Mode: Learn
-- Next: level deviation init + win detection (Subsystem B)
+- Next: gameplay feel (optimal tuning) or Subsystem C (Blender CRT mesh)
 
 ## This chat was doing
 
-01 Evening News — level room scaffold; spec revised: live scrub is the level loop, Subsystem B = deviation + win.
+01 Evening News — level Subsystem B complete: detune, progress, win UI, 5s return to boot.
 
 ## Resume here
 
-- Level: `room.tscn` instances `crt.tscn`; boot Level button wired.
-- Subsystem B: on enter, random bounded offsets from one optimal target; player live-scrubs back; win within tolerance.
+- Level loop: boot → room → detune → scrub → win → boot (`room.gd`, `level_endgame_theme.tres`).
+- Spec: live scrub is the level loop; deviation on enter + win validation.
 - Index: [`docs/learning-log.md`](learning-log.md) · kata log: [`katas/godot/01_evening_news/learning-log.md`](../katas/godot/01_evening_news/learning-log.md)
-- Plan: [`docs/PLAN.md`](PLAN.md)
 
 ## Do not re-litigate
 
 - Reusable `crt.tscn`; gym = thin wrapper; component API not pub/sub DTO bus for one panel.
 - Live scrubbing is the level loop — not a pre-set-only config gate (spec revised 2026-07-05).
+- Full-screen UI `Control`: anchors full rect + `mouse_filter = Ignore` so 3D knobs receive clicks.
 - `cutoff_hz` not `center_hz`; clamp warning = upstream bug signal.
-- Effect lookup by index OK for single-instance Bench chain.
 - git-gud = factory; GameLauncher = launch-only integration (no IPC yet).
 
 ## Rollover note
 
-Next: deviation init + win detection in `room.gd`. Branch: `01-evening-news` · Spec: [`incubator/01_evening_news/01_evening_news.md`](../incubator/01_evening_news/01_evening_news.md).
+Phase 1 MVP loop ships on branch. **Start a new chat** for Blender import or GameLauncher export. Branch: `01-evening-news`.

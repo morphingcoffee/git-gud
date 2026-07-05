@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cbkcnu507mrko"]
 
 [ext_resource type="Script" uid="uid://b5x0ep5n306kf" path="res://scenes/level/room.gd" id="1_hugou"]
+[ext_resource type="Theme" uid="uid://br5kd3fqgoo6i" path="res://ui/level_endgame_theme.tres" id="2_ojate"]
 [ext_resource type="PackedScene" uid="uid://b8a8swu33e1ca" path="res://scenes/components/crt/crt.tscn" id="2_v2gnk"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_mpa8s"]
@@ -12,14 +13,36 @@ script = ExtResource("1_hugou")
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=918737425]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Progress" type="Label" parent="CanvasLayer/Control" unique_id=1521477919]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="Win" type="Label" parent="CanvasLayer/Control" unique_id=190193583]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_ojate")
+text = "You Won!"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=673338129]
 transform = Transform3D(0.8593873, -0.28074852, 0.42735693, 0.024787694, 0.85767454, 0.51359546, -0.5107242, -0.4307842, 0.7440336, 0.6365564, 2.166852, 2.974448)

@@ -14,6 +14,8 @@ const PANNER_FRACTION_TARGET_TOLERANCE: float = 0.05
 # --- Node refs ---
 
 @onready var crt: Crt = $Crt
+@onready var progress_label: Label = $CanvasLayer/Control/Progress
+@onready var win_label: Label = $CanvasLayer/Control/Win
 
 # --- State ---
 var amp_fraction_deviation: float = 0.0
@@ -75,9 +77,15 @@ func _update_progress_label() -> void:
 	var clamped_progress: float = clampf(raw_progress, 0.0, 1.0)
 	var progress_percentage: int = round(clamped_progress*100)
 	if (progress_percentage == 100 && !won):
-		won = true
-		print("Game is in winning condition!")
-	$CanvasLayer/Control/Progress.text = "Progress: %.2f " % progress_percentage
+		_trigger_endgame()
+	progress_label.text = "Progress: %.2f " % progress_percentage
+	
+func _trigger_endgame() -> void:
+	won = true
+	print("Game is in winning condition!")
+	win_label.visible = true
+	await get_tree().create_timer(5.0).timeout
+	get_tree().change_scene_to_file("res://scenes/boot.tscn")
 	
 func _on_crt_new_state() -> void:
 	_update_deviation_stats()
