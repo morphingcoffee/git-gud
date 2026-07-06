@@ -40,12 +40,18 @@ jobs:
       - name: Import project assets
         run: godot --headless --path . --import --quit-after 5
 
+      - name: Prepare export directory
+        run: mkdir -p build/macos-universal
+
       - name: Export release
         run: godot --headless --path . --export-release "MacOS Prod"
 
       - name: Read project version
         id: version
-        run: echo "value=$(grep 'config/version=' project.godot | cut -d'\"' -f2)" >> "$GITHUB_OUTPUT"
+        shell: bash
+        run: |
+          VERSION=$(grep '^config/version=' project.godot | sed -E 's/^config\/version="([^"]+)".*/\1/')
+          echo "value=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Package game.zip
         run: |
@@ -78,26 +84,39 @@ jobs:
           use-dotnet: false
 
       - name: Import project assets
-        run: godot --headless --path . --import --quit-after 5
+        shell: pwsh
+        run: |
+          $godot = Get-ChildItem (Split-Path $env:GODOT) -Filter "*console.exe" | Select-Object -First 1
+          if (-not $godot) { throw "Godot console binary not found beside $env:GODOT" }
+          & $godot.FullName --headless --path . --import --quit-after 5
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Prepare export directory
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force -Path build/windows-x64 | Out-Null
 
       - name: Export release
-        run: godot --headless --path . --export-release "Windows Prod"
+        shell: pwsh
+        run: |
+          $godot = Get-ChildItem (Split-Path $env:GODOT) -Filter "*console.exe" | Select-Object -First 1
+          if (-not $godot) { throw "Godot console binary not found beside $env:GODOT" }
+          & $godot.FullName --headless --path . --export-release "Windows Prod"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Read project version
         id: version
         shell: bash
-        run: echo "value=$(grep 'config/version=' project.godot | cut -d'\"' -f2)" >> "$GITHUB_OUTPUT"
+        run: |
+          VERSION=$(grep '^config/version=' project.godot | sed -E 's/^config\/version="([^"]+)".*/\1/')
+          echo "value=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Package game.zip
         shell: pwsh
-        run: |
-          $out = "build/windows-x64/game.zip"
-          if (Test-Path $out) { Remove-Item $out }
-          Compress-Archive -Path "build/windows-x64/*" -DestinationPath $out
+        run: Compress-Archive -Path build/windows-x64/* -DestinationPath build/game.zip -Force
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${{ env.GAME_ID }}-windows-x64-v${{ steps.version.outputs.value }}
-          path: ${{ env.PROJECT_DIR }}/build/windows-x64/game.zip
+          path: ${{ env.PROJECT_DIR }}/build/game.zip
           if-no-files-found: error
