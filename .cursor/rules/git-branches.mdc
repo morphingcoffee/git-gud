@@ -30,7 +30,18 @@ Start commit message subjects with a **lowercase** letter. Match existing style 
 
 ## Pull requests
 
-**The diff is the review.** The author reads diffs; do not duplicate diff content as a test plan.
+**The diff is the review.** Write for the reader merging the PR — not as if you are reviewing your own diff.
+
+### Description — author voice
+
+| Do | Don't |
+|----|-------|
+| **Summary** — what changed and why (grouped bullets: product, ship, infra) | Self-review sections ("Review notes", "Architecture holds up", "Nits") |
+| **Screenshots** when UI/runtime changed | Reviewer jargon ("holds up", "non-blocking", "LGTM bait") |
+| **Out of scope / Follow-up** — deliberate deferrals | Per-file audit of the diff |
+| **Test plan** — only when runtime proof is needed (below) | Duplicating diff content as checkboxes |
+
+Say **Godot editor** or **run in editor** — not **F5**.
 
 ### Test plan — when to include
 
@@ -43,7 +54,7 @@ Start commit message subjects with a **lowercase** letter. Match existing style 
 
 Things a diff cannot prove:
 
-- [ ] Godot F5 — gym DSP bench scene runs, knobs affect the audio bus
+- [ ] Godot editor — gym DSP bench scene runs, knobs affect the audio bus
 - [ ] Desktop export launches from GameLauncher and exits cleanly
 
 ### Test plan — never include
