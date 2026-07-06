@@ -10,7 +10,7 @@ on:
       - "evening_news-v*"
 
 env:
-  GODOT_VERSION: 4.7-stable
+  GODOT_VERSION: 4.7.0-stable
   PROJECT_DIR: katas/godot/01_evening_news
   GAME_ID: evening_news
 
