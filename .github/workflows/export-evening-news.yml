@@ -66,8 +66,10 @@ jobs:
           if-no-files-found: error
 
   export-windows:
+    # Cross-export Windows from Linux (godot-ci pattern) — avoids Windows runner
+    # console binary + rcedit issues (godotengine/godot#82452).
     name: Windows x64 (Windows Prod)
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
       run:
@@ -83,36 +85,14 @@ jobs:
           include-templates: true
           use-dotnet: false
 
-      - name: Resolve Godot console binary
-        shell: pwsh
-        run: |
-          $guiPath = (Get-Item $env:GODOT).FullName
-          $console = $guiPath -replace '\.exe$', '_console.exe'
-          if (-not (Test-Path $console)) {
-            $fallback = Get-ChildItem "$env:USERPROFILE\godot" -Filter "*_console.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
-            if ($fallback) { $console = $fallback.FullName }
-          }
-          if (-not (Test-Path $console)) {
-            throw "Godot console binary not found (GUI: $guiPath)"
-          }
-          "GODOT_CONSOLE=$console" >> $env:GITHUB_ENV
-          Write-Host "Using Godot console: $console"
-
       - name: Import project assets
-        shell: pwsh
-        run: |
-          & $env:GODOT_CONSOLE --headless --path . --import --quit-after 5
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        run: godot --headless --path . --import --quit-after 5
 
       - name: Prepare export directory
-        shell: pwsh
-        run: New-Item -ItemType Directory -Force -Path build/windows-x64 | Out-Null
+        run: mkdir -p build/windows-x64
 
       - name: Export release
-        shell: pwsh
-        run: |
-          & $env:GODOT_CONSOLE --headless --path . --export-release "Windows Prod"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        run: godot --headless --verbose --path . --export-release "Windows Prod"
 
       - name: Read project version
         id: version
@@ -122,8 +102,10 @@ jobs:
           echo "value=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Package game.zip
-        shell: pwsh
-        run: Compress-Archive -Path build/windows-x64/* -DestinationPath build/game.zip -Force
+        run: |
+          test -f build/windows-x64/01_evening_news.exe
+          cd build/windows-x64
+          zip -r ../game.zip .
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
