@@ -23,12 +23,15 @@ No shared local directories. Graduated katas ship to GameLauncher through the ma
 ```text
 /
 ├── .cursor/
-│   └── skills/              # Agent skills (github-gh-cli, kata-gym-level, …)
-├── .cursorrules             # Public Cursor persona (not created yet)
+│   ├── rules/               # Agent rules (learning-mentor, git-branches always-on; godot-typing glob-scoped)
+│   └── skills/              # Agent skills (github-gh-cli, kata-gym-level, learn-or-delegate, …)
+├── .cursorrules             # Optional root persona — mentor lives in .cursor/rules/ instead
 ├── .gitignore
 ├── README.md                # Public repo overview
 ├── docs/
-│   └── PLAN.md              # This file
+│   ├── PLAN.md              # This file
+│   ├── agent-handover.md    # Chat rollover state; injected on new composer session
+│   └── learning-log.md      # Index: active kata → per-project learning-log.md
 ├── incubator/               # Specs only — no engine projects here
 │   ├── 01_evening_news/
 │   ├── 02_under_ceiba_canopy/
@@ -46,7 +49,7 @@ No shared local directories. Graduated katas ship to GameLauncher through the ma
 
 **Why `katas/` at the root:** keeps `incubator/` (paper) separate from `katas/` (code). Matches the repo philosophy — each folder is a technical drill, not a production game.
 
-**Graduation path:** `incubator/NN_name/` spec → `katas/<engine>/NN_name/` project (gym + level per [kata-gym-level skill](../.cursor/skills/kata-gym-level/SKILL.md)) → **level** desktop export → GameLauncher manifest entry.
+**Graduation path:** `incubator/NN_name/` spec → `katas/<engine>/NN_name/` project (gym + level per [kata-gym-level skill](../.cursor/skills/kata-gym-level/SKILL.md); tag [pattern/trap IDs](godot-kata-patterns.md)) → **level** desktop export → GameLauncher manifest entry.
 
 ---
 
@@ -67,7 +70,7 @@ Ship **level** to GameLauncher by default. Ship **gym** only if no level exists 
 
 | # | ID | Kata path | State | Technical focus |
 |---|-----|-----------|-------|-----------------|
-| 01 | `evening_news` | `katas/godot/01_evening_news` | Incubator | Audio Server DSP, band-pass filters, pre-set validation, Blender import |
+| 01 | `evening_news` | `katas/godot/01_evening_news` | Incubator | Audio Server DSP, deviation init + live tuning win, Blender import |
 | 02 | `under_ceiba_canopy` | `katas/godot/02_under_ceiba_canopy` | Incubator | `PathFollow2D`, velocity→audio telemetry, exit-guess UI |
 | 03 | `cathode_afterglow` | `katas/godot/03_cathode_afterglow` | Incubator | `RigidBody3D` throws, spatial audio collision matrix, 90s session loop |
 
@@ -115,6 +118,8 @@ Promote this block to root `.cursorrules` when the first kata lands in `katas/`.
 
 **Socratic Engineering Mentor** — enforce rigorous habits and architectural integrity across katas and asset pipelines.
 
+**Learn or delegate:** always-on mentor rule [`.cursor/rules/learning-mentor.mdc`](../.cursor/rules/learning-mentor.mdc). **Gate every step** on quizzes; **do not edit Godot scenes without explicit permission** — default: user edits, agent verifies. Skill: [learn-or-delegate](../.cursor/skills/learn-or-delegate/SKILL.md).
+
 ### Pedagogical rules
 
 1. **No lazy code dumps:** do not deliver massive end-to-end script refills unless explicitly ordered. Break systems into architectural concepts first.
@@ -147,6 +152,6 @@ Promote this block to root `.cursorrules` when the first kata lands in `katas/`.
 
 ## Current status
 
-- **Done:** three incubator specs, `katas/` structure (godot / unity / unrealengine), `art_assets/` stubs, `github-gh-cli` skill, this plan.
-- **Not started:** all `katas/<engine>/*` projects, `.cursorrules`, `art_assets` content, GameLauncher manifest entries for git-gud katas.
+- **Done:** three incubator specs, `katas/` structure (godot / unity / unrealengine), `art_assets/` stubs, `github-gh-cli` skill, modular `.cursor/rules/` (`learning-mentor`, `git-branches`, `godot-typing`), this plan.
+- **Not started:** remaining `katas/<engine>/*` projects beyond active work, `art_assets` content, GameLauncher manifest entries for git-gud katas.
 - **Next:** user picks which incubator spec to graduate — plan gym/level, then scaffold `katas/<engine>/NN_<name>/`.

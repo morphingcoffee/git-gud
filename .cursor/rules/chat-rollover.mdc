@@ -1,0 +1,44 @@
+---
+description: Chat rollover — maintain agent-handover.md, nudge new chat at workstream boundaries
+alwaysApply: true
+---
+
+# Chat rollover
+
+Handover file: [`docs/agent-handover.md`](../../docs/agent-handover.md). `sessionStart` injects it into new composer chats — user should **not** paste a bootstrap prompt.
+
+## Side chats vs workstream chats
+
+- **Unrelated side chat** (user’s ask is clearly not kata/repo work): **ignore** injected handover; do **not** update the file; do **not** nudge rollover.
+- **Repo workstream chat**: follow rules below.
+
+## Maintain handover (workstream chats only)
+
+1. Turn 0: after [`docs/learning-log.md`](../../docs/learning-log.md) → active kata log, read `docs/agent-handover.md`. If resuming work, state **Resume here** in one line.
+2. **Next** in handover must mirror the active kata’s `learning-log.md` **Next** line — handover mirrors, does not fork.
+3. Update handover (overwrite template sections, do not append) **before** nudging rollover when any milestone below fires.
+
+## When to nudge “start a new chat”
+
+Proactive end-of-turn callout — not buried.
+
+| Trigger | Nudge? |
+|---------|--------|
+| PR merged / branch cleanup (per `git-branches.mdc`) | **Yes** — new workstream |
+| Kata switch (`docs/learning-log.md` **Active** changes) | **Yes** |
+| Major milestone: kata log **Next** rewritten after a completed step | **Offer** (soft) |
+| Incubator spec graduated → gym/level scaffold started | **Yes** |
+| User mentions slowness, “summarized”, or context usage | **Yes** + point to handover |
+| Learn mode with **pending quiz** | **No** — finish quiz first (unless user says skip quiz) |
+
+**Standard nudge block:**
+
+> This thread is long / the workstream changed. **Start a new chat** for the next chunk — handover is in `docs/agent-handover.md` and loads automatically. Branch: `…` · Next: `…`
+
+Do **not** ask the user to paste a bootstrap prompt. Include **Mode:** (Learn / Delegate) in handover when updating.
+
+Rollover is a recommendation for the **next chunk of repo work**, not a requirement to abandon an open chat (user may use side chats and return to the original thread).
+
+## Handover template sections
+
+Keep all sections when updating: Active workstream, This chat was doing, Resume here, Do not re-litigate, Rollover note (set when nudging compaction/rollover).

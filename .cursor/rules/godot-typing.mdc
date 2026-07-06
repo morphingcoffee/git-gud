@@ -1,0 +1,135 @@
+---
+description: Godot 4.x GDScript typing and file-structure conventions for kata projects
+globs: katas/godot/**/*.gd
+alwaysApply: false
+---
+
+# Godot typing (katas)
+
+Godot 4.x katas only — not Unity or Unreal. Bar: **product-engineering rigor**, not typical gamedev slop.
+
+## Typing
+
+- Type every function parameter and return (`func _map_range(span: Vector2, fraction: float) -> float:`).
+- **`@onready` — when to annotate explicitly:**
+  - **`$NodePath` / `get_node()`** — infers **`Node`** only. Add **`class_name`** on the scene script, then annotate (e.g. `@onready var crt: Crt = $CrtInstance`) for API autocomplete.
+  - **Engine / built-in classes** — annotate (`AudioEffectAmplify`, `HSlider`, `int`, …).
+  - **`SomeClass.new()`** with `class_name` — infers the concrete type; `: SomeClass` optional (readable signature, not required for LSP).
+- Do **not** tell the user to annotate every `@onready` regardless of RHS — match the case above.
+- Use `const` with explicit types for lookup tables and shared ranges (`const SPANS := { ... }` with `Vector2` values).
+- Prefer typed collections where the value shape is fixed.
+- Variables and functions: **`snake_case`**. Do not shadow builtins (`range`, `exp`, …) — use `span`, `limits`, etc.
+
+## Component API (gym ↔ reusable scene)
+
+- **Component** (`crt.gd`): owns bus FX + map/unmap; expose **get/set fraction** (0–1). No knowledge of `HSlider`.
+- **Wrapper** (`dsp_bench.gd`): owns `CanvasLayer` + dev UI; **pull** init in `_ready()`; slider `value_changed` → component setters. No `await ready`, no push-init signal unless multiple listeners need it.
+
+### Wrapper → component reference (pick by situation)
+
+| Situation | Pattern |
+|-----------|---------|
+| Fixed 1:1 scene pair (one gym, one instanced component) | `@onready var crt: Crt = $CrtInstance` — explicit, fine |
+| Reusable wrapper script, multiple scenes, or designer wiring | `@export var crt_path: NodePath` → `@onready var crt: Crt = get_node(crt_path) as Crt` — Inspector slot |
+
+Do **not** push Inspector slots on every wrapper (ceremony). Do **not** call `$CrtInstance` wrong when the wrapper becomes a shared template — switch to `@export`.
+
+## Project layout: `common/` vs `scenes/`
+
+Full kata layout: [kata-gym-level SKILL](../../skills/kata-gym-level/SKILL.md). Pattern catalog: [`docs/godot-kata-patterns.md`](../../docs/godot-kata-patterns.md).
+
+```text
+katas/godot/NN_name/
+  common/                 # project-wide scripts (NOT .tscn)
+    navigation/           # autoloads (Navigator)
+    features/             # class_name static helpers (FeatureInteractor)
+  scenes/                 # .tscn + scene-local .gd only
+    components/
+    gym/
+    level/
+  build/                  # gitignored export output
+```
+
+- **`scenes/`** — worlds, components, scene-attached scripts.
+- **`common/`** — survives scene swaps; autoloads and stateless `class_name` utilities.
+- **File name matches `class_name`** in snake_case (`feature_interactor.gd` → `FeatureInteractor`).
+
+## Autoload vs `class_name` static
+
+| Need | Pattern | Reference |
+|------|---------|-----------|
+| `get_tree()`, scene changes, `await scene_changed`, signals | **Autoload** `extends Node` | `katas/godot/01_evening_news/common/navigation/navigator.gd` |
+| Pure checks, no tree (`OS.has_feature`) | **`class_name` + `static func`** | `katas/godot/01_evening_news/common/features/feature_interactor.gd` |
+| Scene paths | **`preload()`** (hard fail) or `ResourceLoader.exists` in `_init` | Navigator `_assert_scene_exists` |
+
+```text
+/root
+├── Navigator          # autoload — never freed on scene change
+└── Boot | Room | Gym  # current_scene — swapped
+```
+
+Anti-patterns:
+
+- Static utility that calls `get_tree()` via `Engine.get_main_loop()` hacks.
+- `change_scene_to_file` scattered in scene scripts — route through Navigator (or kata autoload).
+- Autoload scripts under `scenes/` (blurs scene vs global).
+
+## Navigation autoload API (dev boot + ship level)
+
+Default for Godot katas with dev picker and GameLauncher export:
+
+- **Public:** `load_boot()`, `load_gym()`, `load_level()`, `quit_game()`, `leave_scene()`
+- **`leave_scene()`** — dev: level/gym → boot; prod level → `quit()`
+- **Post-transition:** `await get_tree().scene_changed` when caller needs the new scene immediately ([SceneTree docs](https://docs.godotengine.org/en/4.7/classes/class_scenetree.html))
+
+Optional upgrade: `enum SceneId` + `preload` map.
+
+## Input handling (global shortcuts)
+
+- **InputMap actions** (`ui_cancel`), not raw `KEY_ESCAPE`.
+- **`_unhandled_input`** for game-level back/quit; **`set_input_as_handled()`** when acting.
+- **`is_action_pressed`** (not `is_action`) + **`not event.is_echo()`**.
+- Propagation: root → down; handled flag stops the walk; multiple handlers fire if none consume.
+- **One owner** for global ESC — don't scatter quit logic.
+
+---
+
+- Handler names: `_on_<source>_<signal_name>` in `snake_case` (e.g. `_on_bandpass_value_changed`).
+- When adding custom signals, document emit payload types in the declaring script.
+- Stale `.tscn` connections persist after deleting a handler — disconnect in editor.
+
+## File structure (convention — not compiler-enforced)
+
+Predictable scan order:
+
+1. `const` / `enum`
+2. `@export`
+3. `@onready` refs (group: bus/DSP, then nodes/UI)
+4. Signal handlers
+5. Setup helpers (`_initialize_*`, `_wire_*`)
+6. Lifecycle (`_ready`, …) — **thin**: delegate to setup helpers, not a god-method
+7. Private helpers (pure `_map_*`, etc.)
+
+Section banners (`# --- Const ---`, `# --- Signal handlers ---`, …) are fine when they mark real boundaries. Calibrate to file size; avoid mislabels (`Utils` for domain math, `Main` for a non-entry helper).
+
+## Audio / bus patterns (from `01_evening_news`)
+
+- Resolve bus index **once** with a string literal at the edge: `@onready var bench_bus: int = AudioServer.get_bus_index("Bench")` — keeps bus-name autocomplete.
+- Avoid generic `_bus_index(name: StringName)` wrappers — they drop Godot's bus-name hints. Prefer cached index, `const`, or closed enum + map.
+- Effect lookup by index OK for single-instance chain; type-scan helper optional later.
+
+## Range / slider init
+
+- `slider.value = x` in script **emits** `value_changed`; init sync → `set_value_no_signal(x)`.
+
+## Expand as katas grow
+
+Fill when the next kata introduces the pattern — do not invent rules ahead of real code:
+
+- `@export` variables — always typed
+- `class_name` — PascalCase, one primary responsibility per script
+- Hot paths — avoid untyped `Variant` and dynamic dispatch where a typed API exists
+- **Custom `Resource`** for immutable kata data vs **Node** for runtime state
+- **`tool` + `_get_configuration_warnings()`** for miswired components in editor
+
+Full pattern/trap catalog: [`docs/godot-kata-patterns.md`](../../docs/godot-kata-patterns.md).

@@ -16,6 +16,7 @@
 * **Subsystem A:** [e.g., Audio Server routing, custom bus effect modulation]
 * **Subsystem B:** [e.g., Run-time path-buffering via Vector2 arrays]
 * **Subsystem C:** [e.g., Viewport/CanvasLayer rendering isolation]
+* **Patterns / traps (IDs):** [Tag from `docs/godot-kata-patterns.md` — e.g. P-nav-autoload, T-physics-mask]
 
 ### 🏋️ Gym (optional dev station)
 *Per-kata mechanic lab — unpolished, isolated drills. Skip if the loop is inseparable.*
