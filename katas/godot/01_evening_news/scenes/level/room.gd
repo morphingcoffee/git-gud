@@ -30,7 +30,7 @@ var won: bool = false
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and !event.is_echo():
 		get_viewport().set_input_as_handled()
-		get_tree().change_scene_to_file("res://scenes/boot.tscn")
+		Navigator.leave_scene()
 
 # --- Lifecycle ---
 
@@ -91,7 +91,7 @@ func _trigger_endgame() -> void:
 	won = true
 	win_label.visible = true
 	await get_tree().create_timer(5.0).timeout
-	get_tree().change_scene_to_file("res://scenes/boot.tscn")
+	Navigator.leave_scene()
 	
 func _on_crt_new_state() -> void:
 	_update_deviation_stats()

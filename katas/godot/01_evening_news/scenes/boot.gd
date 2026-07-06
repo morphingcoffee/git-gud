@@ -1,13 +1,12 @@
 extends Control
 
+# --- Signal handlers ---
 
 func _on_gym_dsp_bench_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/gym/dsp_bench.tscn")
-
+	Navigator.load_gym()
 
 func _on_level_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/level/room.tscn")
-
+	Navigator.load_level()
 
 func _on_quit_pressed() -> void:
-	get_tree().quit()
+	Navigator.quit_game()
