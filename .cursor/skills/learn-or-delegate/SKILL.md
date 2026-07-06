@@ -19,7 +19,7 @@ User aims for **maintainable, organized code** — not "small file, no structure
 
 ### Agent stance on reviews
 
-- **Flag real defects:** wrong engine semantics, shadowing builtins, naming drift, misleading section labels, generic wrappers that kill IDE hints, fat lifecycle hooks, stale `.tscn` signals.
+- **Flag real defects:** wrong engine semantics, shadowing builtins, naming drift, misleading section labels, generic wrappers that kill IDE hints, fat lifecycle hooks, stale `.tscn` signals, scattered `change_scene_to_file` after Navigator exists, `scenes/` used for autoload scripts, prod paths that return to dev boot on win/ESC, raw keycodes in gameplay code.
 - **Do not gatekeep** with "GDScript doesn't use regions" or "file too small for sections" when structure is **calibrated and scalable** (const → refs → handlers → setup → lifecycle → helpers).
 - **Be honest:** most file order is **readability convention**, not compiler enforcement — say so when relevant; still recommend predictable layout.
 - **Prefer thin lifecycle + named setup** (`_ready()` delegates to `_initialize_*`) over stuffing init into `_ready()`.
@@ -88,6 +88,8 @@ If the user says something like *"that signal only fires on user input"* when th
 
 ### Proactive traps (Godot — quiz when step uses them)
 
+**Tier A — ship / navigation / input (01_evening_news):**
+
 | Step involves | Must not slip |
 |---------------|----------------|
 | Setting `Range` / `HSlider.value` in script | `value_changed` fires; use `set_value_no_signal` for init |
@@ -95,8 +97,16 @@ If the user says something like *"that signal only fires on user input"* when th
 | `@onready` + parent `_ready()` | Children ready before parent `_ready()` — safe to touch child refs |
 | `$NodePath` to instanced component | Infers `Node`; use `class_name` + typed `@onready` for API autocomplete |
 | `Append Source` on signal | Passes **emitter**, not parent |
+| Global ESC / back | `is_action_pressed` vs `is_action`; echo; `set_input_as_handled`; one owner |
+| `set_input_as_handled()` | Binds to **current dispatch** on Viewport — sync, main thread only |
+| `change_scene_to_*` | End-of-frame; `current_scene` null briefly; use `scene_changed` to await |
+| Autoload vs scene node | Autoload survives scene swap; not freed with `current_scene` |
+| Ship exit | Prod must `quit()`, not `change_scene_to_file(boot)` |
+| Static vs autoload | Tree work → autoload; pure `OS.has_feature` → static `class_name` |
 
-Add rows as katas surface new traps. Prefer **their node names** in the quiz.
+**Tier B — full catalog:** [`docs/godot-kata-patterns.md`](../../docs/godot-kata-patterns.md) traps T-* (quiz when step touches; do not pre-teach). High-priority IDs: `T-await-free`, `T-physics-mask`, `T-area-monitor`, `T-scene-pause`, `T-signal-lifecycle`, `T-hard-nodepath`.
+
+**Maintenance:** add a row only when a kata hits a trap or a quiz catches a wrong claim. Append to registry; promote to Tier A if quizzed wrong twice. Prefer **their node names** in the quiz.
 
 ---
 
@@ -203,6 +213,9 @@ User says *rephrase?* / *wdym?* → question failed; rewrite, no penalty.
 | **scene tree** | level file |
 | **one Theme** on Control `theme` | multiple themes stacked |
 | **theme_override_*** | second theme |
+| **autoload** | static singleton hack |
+| **production feature / ship build** | "release mode" (ambiguous) |
+| **quit to launcher** | "exit to boot" (in ship context) |
 
 ---
 
@@ -218,6 +231,12 @@ Calibrate to what they **haven't** shown yet. Examples — adapt or skip if alre
 - Bus effect order: if BandPass is after Panner, what changes for the knob you're about to wire?
 - You set `bandpassSlider.value` in `_ready()` — does `value_changed` fire? Why?
 - Init without re-entering handlers — which API on `Range`?
+- After `Navigator` handles ESC with `set_input_as_handled()`, does a child knob's `_unhandled_input` still run?
+- F5 vs MacOS Prod export: which main scene loads? Does `production` feature apply in editor?
+- Where does Navigator live in the tree when room is active?
+- Why is `FeatureInteractor` static but `Navigator` autoload?
+- What does GameLauncher observe when the player ESCs mid-level in a prod build?
+- *(Reserve — pull from registry when step hits:)* `await` timer on `room` + ESC at 4s; `Area3D.body_entered` never fires; tree paused but autoload timer ticks.
 
 Wrong answer on **engine behavior**: correct briefly, re-ask once; **do not** advance or commit milestone until fixed or *skip quiz*.
 

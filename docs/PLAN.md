@@ -49,7 +49,7 @@ No shared local directories. Graduated katas ship to GameLauncher through the ma
 
 **Why `katas/` at the root:** keeps `incubator/` (paper) separate from `katas/` (code). Matches the repo philosophy — each folder is a technical drill, not a production game.
 
-**Graduation path:** `incubator/NN_name/` spec → `katas/<engine>/NN_name/` project (gym + level per [kata-gym-level skill](../.cursor/skills/kata-gym-level/SKILL.md)) → **level** desktop export → GameLauncher manifest entry.
+**Graduation path:** `incubator/NN_name/` spec → `katas/<engine>/NN_name/` project (gym + level per [kata-gym-level skill](../.cursor/skills/kata-gym-level/SKILL.md); tag [pattern/trap IDs](godot-kata-patterns.md)) → **level** desktop export → GameLauncher manifest entry.
 
 ---
 

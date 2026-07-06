@@ -34,6 +34,64 @@ Godot 4.x katas only — not Unity or Unreal. Bar: **product-engineering rigor**
 
 Do **not** push Inspector slots on every wrapper (ceremony). Do **not** call `$CrtInstance` wrong when the wrapper becomes a shared template — switch to `@export`.
 
+## Project layout: `common/` vs `scenes/`
+
+Full kata layout: [kata-gym-level SKILL](../../skills/kata-gym-level/SKILL.md). Pattern catalog: [`docs/godot-kata-patterns.md`](../../docs/godot-kata-patterns.md).
+
+```text
+katas/godot/NN_name/
+  common/                 # project-wide scripts (NOT .tscn)
+    navigation/           # autoloads (Navigator)
+    features/             # class_name static helpers (FeatureInteractor)
+  scenes/                 # .tscn + scene-local .gd only
+    components/
+    gym/
+    level/
+  build/                  # gitignored export output
+```
+
+- **`scenes/`** — worlds, components, scene-attached scripts.
+- **`common/`** — survives scene swaps; autoloads and stateless `class_name` utilities.
+- **File name matches `class_name`** in snake_case (`feature_interactor.gd` → `FeatureInteractor`).
+
+## Autoload vs `class_name` static
+
+| Need | Pattern | Reference |
+|------|---------|-----------|
+| `get_tree()`, scene changes, `await scene_changed`, signals | **Autoload** `extends Node` | `katas/godot/01_evening_news/common/navigation/navigator.gd` |
+| Pure checks, no tree (`OS.has_feature`) | **`class_name` + `static func`** | `katas/godot/01_evening_news/common/features/feature_interactor.gd` |
+| Scene paths | **`preload()`** (hard fail) or `ResourceLoader.exists` in `_init` | Navigator `_assert_scene_exists` |
+
+```text
+/root
+├── Navigator          # autoload — never freed on scene change
+└── Boot | Room | Gym  # current_scene — swapped
+```
+
+Anti-patterns:
+
+- Static utility that calls `get_tree()` via `Engine.get_main_loop()` hacks.
+- `change_scene_to_file` scattered in scene scripts — route through Navigator (or kata autoload).
+- Autoload scripts under `scenes/` (blurs scene vs global).
+
+## Navigation autoload API (dev boot + ship level)
+
+Default for Godot katas with dev picker and GameLauncher export:
+
+- **Public:** `load_boot()`, `load_gym()`, `load_level()`, `quit_game()`, `leave_scene()`
+- **`leave_scene()`** — dev: level/gym → boot; prod level → `quit()`
+- **Post-transition:** `await get_tree().scene_changed` when caller needs the new scene immediately ([SceneTree docs](https://docs.godotengine.org/en/4.7/classes/class_scenetree.html))
+
+Optional upgrade: `enum SceneId` + `preload` map.
+
+## Input handling (global shortcuts)
+
+- **InputMap actions** (`ui_cancel`), not raw `KEY_ESCAPE`.
+- **`_unhandled_input`** for game-level back/quit; **`set_input_as_handled()`** when acting.
+- **`is_action_pressed`** (not `is_action`) + **`not event.is_echo()`**.
+- Propagation: root → down; handled flag stops the walk; multiple handlers fire if none consume.
+- **One owner** for global ESC — don't scatter quit logic.
+
 ---
 
 - Handler names: `_on_<source>_<signal_name>` in `snake_case` (e.g. `_on_bandpass_value_changed`).
@@ -71,3 +129,7 @@ Fill when the next kata introduces the pattern — do not invent rules ahead of 
 - `@export` variables — always typed
 - `class_name` — PascalCase, one primary responsibility per script
 - Hot paths — avoid untyped `Variant` and dynamic dispatch where a typed API exists
+- **Custom `Resource`** for immutable kata data vs **Node** for runtime state
+- **`tool` + `_get_configuration_warnings()`** for miswired components in editor
+
+Full pattern/trap catalog: [`docs/godot-kata-patterns.md`](../../docs/godot-kata-patterns.md).
