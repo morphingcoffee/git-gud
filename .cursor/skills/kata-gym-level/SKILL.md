@@ -2,8 +2,8 @@
 name: kata-gym-level
 description: >-
   Gym vs Level workflow for git-gud katas. Use when graduating an incubator
-  spec, scaffolding katas/godot projects, creating a new kata, incubator
-  graduation, pattern registry, or implementing kata mechanics — decide gym
+  creating a new kata, incubator graduation, pattern registry, GitHub Actions export
+  CI, or implementing kata mechanics — decide gym stations, build gym or level,
   stations, build gym or level, and what ships to GameLauncher.
 ---
 
@@ -95,7 +95,7 @@ Pattern catalog: [`docs/godot-kata-patterns.md`](../../docs/godot-kata-patterns.
 - Mid-run abandon: ESC → `quit()` in prod (or pause menu → quit).
 - Manifest/R2/CI is GameLauncher repo — git-gud ships exportable binaries.
 
----
+**Git-gud export CI:** [github-actions SKILL](../github-actions/SKILL.md) — reference [`.github/workflows/export-evening-news.yml`](../../.github/workflows/export-evening-news.yml).
 
 ## Creating a new kata
 

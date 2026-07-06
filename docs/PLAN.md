@@ -24,7 +24,7 @@ No shared local directories. Graduated katas ship to GameLauncher through the ma
 /
 ├── .cursor/
 │   ├── rules/               # Agent rules (learning-mentor, git-branches always-on; godot-typing glob-scoped)
-│   └── skills/              # Agent skills (github-gh-cli, kata-gym-level, learn-or-delegate, …)
+│   └── skills/              # Agent skills (github-actions, github-gh-cli, kata-gym-level, learn-or-delegate, …)
 ├── .cursorrules             # Optional root persona — mentor lives in .cursor/rules/ instead
 ├── .gitignore
 ├── README.md                # Public repo overview
