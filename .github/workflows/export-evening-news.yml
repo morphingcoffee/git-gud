@@ -1,0 +1,103 @@
+# Build 01_evening_news production exports for GameLauncher staging.
+# Download game.zip artifacts from the Actions run, then deploy locally via
+# morphingcoffee/GameLauncher → tools/deploy/ (R2 + register_version).
+name: Export evening_news
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "evening_news-v*"
+
+env:
+  GODOT_VERSION: 4.7-stable
+  PROJECT_DIR: katas/godot/01_evening_news
+  GAME_ID: evening_news
+
+concurrency:
+  group: export-evening-news-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  export-macos:
+    name: macOS universal (MacOS Prod)
+    runs-on: macos-14
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ${{ env.PROJECT_DIR }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          include-templates: true
+          use-dotnet: false
+
+      - name: Import project assets
+        run: godot --headless --path . --import --quit-after 5
+
+      - name: Export release
+        run: godot --headless --path . --export-release "MacOS Prod"
+
+      - name: Read project version
+        id: version
+        run: echo "value=$(grep 'config/version=' project.godot | cut -d'\"' -f2)" >> "$GITHUB_OUTPUT"
+
+      - name: Package game.zip
+        run: |
+          cd build/macos-universal
+          ditto -c -k --sequesterRsrc --keepParent 01_evening_news.app game.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.GAME_ID }}-macos-universal-v${{ steps.version.outputs.value }}
+          path: ${{ env.PROJECT_DIR }}/build/macos-universal/game.zip
+          if-no-files-found: error
+
+  export-windows:
+    name: Windows x64 (Windows Prod)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ${{ env.PROJECT_DIR }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          include-templates: true
+          use-dotnet: false
+
+      - name: Import project assets
+        run: godot --headless --path . --import --quit-after 5
+
+      - name: Export release
+        run: godot --headless --path . --export-release "Windows Prod"
+
+      - name: Read project version
+        id: version
+        shell: bash
+        run: echo "value=$(grep 'config/version=' project.godot | cut -d'\"' -f2)" >> "$GITHUB_OUTPUT"
+
+      - name: Package game.zip
+        shell: pwsh
+        run: |
+          $out = "build/windows-x64/game.zip"
+          if (Test-Path $out) { Remove-Item $out }
+          Compress-Archive -Path "build/windows-x64/*" -DestinationPath $out
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.GAME_ID }}-windows-x64-v${{ steps.version.outputs.value }}
+          path: ${{ env.PROJECT_DIR }}/build/windows-x64/game.zip
+          if-no-files-found: error
