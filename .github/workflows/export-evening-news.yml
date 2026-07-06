@@ -28,7 +28,7 @@ jobs:
         working-directory: ${{ env.PROJECT_DIR }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Godot
         uses: chickensoft-games/setup-godot@v2
@@ -59,7 +59,7 @@ jobs:
           ditto -c -k --sequesterRsrc --keepParent 01_evening_news.app game.zip
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.GAME_ID }}-macos-universal-v${{ steps.version.outputs.value }}
           path: ${{ env.PROJECT_DIR }}/build/macos-universal/game.zip
@@ -76,7 +76,7 @@ jobs:
         working-directory: ${{ env.PROJECT_DIR }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Godot
         uses: chickensoft-games/setup-godot@v2
@@ -108,7 +108,7 @@ jobs:
           zip -r ../game.zip .
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.GAME_ID }}-windows-x64-v${{ steps.version.outputs.value }}
           path: ${{ env.PROJECT_DIR }}/build/game.zip
