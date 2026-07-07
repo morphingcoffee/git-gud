@@ -1,31 +1,30 @@
 # Agent handover
 
-Updated: 2026-07-07 · branch: `01-evening-news` (merge PR #3; local cleanup optional)
+Updated: 2026-07-07 · branch: `01-evening-news`
 
 ## Active workstream
 
-- Kata: 01_evening_news — **Subsystem C** (Blender → glb → Godot)
+- Kata: 01_evening_news — Subsystem C polish (materials)
 - Mode: Learn
-- Next: CRT blockout → `crt.glb` in `art_assets/blender/01_evening_news/exports/` → import smoke test
+- Next: room wall + floor materials on `room.glb` (`room.tscn` editable children)
 
 ## This chat was doing
 
-Ship complete (v0.1.0 on GameLauncher). Started Subsystem C — user installed **Blender 5.1.2**.
+Subsystem C blockout + import: CRT (screen split), room shell, level lighting (WorldEnvironment, glow, omni, emissive screen). Quiz gated. Commits through `431602d`.
 
 ## Resume here
 
-- **Blender 5.1.2** — all agent guidance must reference [5.1 manual](https://docs.blender.org/manual/en/5.1/), **not** 4.5 LTS. Pin: [`art_assets/blender/README.md`](../art_assets/blender/README.md).
-- Scope: CRT body + room shell in Blender; **knobs stay procedural** in Godot.
-- Step 1: blockout CRT (~0.7 × 0.8 × 1.2 m), save `crt.blend`, export `crt.glb`, apply scale before export.
+- **Blender 5.1.2** — [5.1 manual](https://docs.blender.org/manual/en/5.1/) only. Pin: [`art_assets/blender/README.md`](../art_assets/blender/README.md).
+- **Done:** `art/crt.glb`, `art/room.glb`, `crt.tscn` (omni + body/screen materials), `room.tscn` (WorldEnvironment + glow).
+- **Next session:** dark `room_wall.tres` / `room_floor.tres` → surface overrides on `room` instance meshes.
 - Kata log: [`katas/godot/01_evening_news/learning-log.md`](../katas/godot/01_evening_news/learning-log.md)
 
 ## Do not re-litigate
 
-- Reusable `crt.tscn`; gym = thin wrapper; component API not pub/sub DTO bus for one panel.
-- Live scrubbing is the level loop — not a pre-set-only config gate.
-- git-gud = factory; GameLauncher = launch-only integration (no IPC yet).
-- v0.1.0 shipped with primitive meshes — Subsystem C is polish + pipeline, not a ship blocker.
+- Knobs stay procedural in Godot; screen is separate mesh in `crt.glb`.
+- `WorldEnvironment` lives on **level** (`room.tscn`), not `crt.tscn`.
+- git-gud = factory; GameLauncher = launch-only. Project version **0.2.0** = next ship target after v0.1.0.
 
 ## Rollover note
 
-None — continue Subsystem C in this thread or start fresh; handover is current.
+Good point to **start a new chat** next session — handover is current. Branch: `01-evening-news`.

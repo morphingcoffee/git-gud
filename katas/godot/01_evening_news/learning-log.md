@@ -1,6 +1,6 @@
 # Learning log — 01 Evening News
 
-**Next:** Subsystem C — CRT blockout → `crt.glb` export → Godot import (room after CRT pipeline proven)
+**Next:** room wall + floor materials in Godot (`room.glb` surface overrides); then optional v0.2.0 ship
 
 ## Done
 
@@ -12,10 +12,13 @@
 | Gym dev UI | `dsp_bench.gd` + `CanvasLayer`/`Control` sliders; pull init; wires to `Crt` setters |
 | 3D knobs | Reusable `knob.tscn`; drag → fraction → CRT setters; `new_state` syncs gym sliders |
 | Level MVP | `room.tscn` + Subsystem B: detune on enter, progress, win label, 5s → boot |
+| Ship v0.1.0 | GameLauncher catalog; CI export; project version bumped to **0.2.0** post-release |
+| Subsystem C (partial) | `crt.blend` + `room.blend` (flat under `art_assets/blender/01_evening_news/`); `crt.glb` (body + screen meshes) + `room.glb`; level atmosphere — `WorldEnvironment`, glow, omni on `Crt`, emissive screen material |
 
 ## Near future (not blocking)
 
-- Blender CRT/room meshes (Subsystem C); narrative re-tune trigger (Phase 2).
+- Room wall/floor `.tres` materials (next session).
+- Narrative re-tune trigger (Phase 2).
 
 ## Decisions
 
@@ -24,6 +27,8 @@
 - `cutoff_hz` not `center_hz`; clamp warning = upstream bug signal.
 - Effect lookup by index OK for single-instance Bench chain; type-scan helper optional later.
 - **Blender 5.1.2** (5.x) for Subsystem C — agent/UI help must use [5.1 manual](https://docs.blender.org/manual/en/5.1/), not 4.5 LTS docs.
+- **Art pipeline:** `.blend` masters in `art_assets/`; export `.glb` once to `katas/godot/…/art/` (no duplicate `exports/` copy required).
+- **Lighting:** `WorldEnvironment` on level only; emission on mesh ≠ Glow — omni/glow are scene-wide, material overrides are per mesh.
 
 ## Quiz signal
 
@@ -33,6 +38,10 @@
 - `Range.value =` in script emits `value_changed`; init uses `set_value_no_signal`.
 - `$NodePath` infers `Node`; `class_name Crt` + typed `@onready` for gym wiring.
 - Component API: gym pull-init in `_ready()`; no push signal from child CRT.
+- glTF: **Apply Modifiers** bakes bevel into mesh; sharp corners with export settings correct → fix **Blender source**, not re-toggle export.
+- **Emission** brightens a surface; **Glow** (Environment) post-processes bloom on bright pixels.
+- Blender Z-up → glTF/Godot Y-up via exporter **+Y Up** (default).
+- **Editable Children:** material on `Screen` mesh only; omni still lights whole corner.
 
 ---
 
