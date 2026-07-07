@@ -1,31 +1,31 @@
 # Agent handover
 
-Updated: 2026-07-05 · branch: `01-evening-news`
+Updated: 2026-07-07 · branch: `01-evening-news` (merge PR #3; local cleanup optional)
 
 ## Active workstream
 
-- Kata: 01_evening_news (level — Phase 1 MVP loop done)
+- Kata: 01_evening_news — **Subsystem C** (Blender → glb → Godot)
 - Mode: Learn
-- Next: gameplay feel (optimal tuning) or Subsystem C (Blender CRT mesh)
+- Next: CRT blockout → `crt.glb` in `art_assets/blender/01_evening_news/exports/` → import smoke test
 
 ## This chat was doing
 
-01 Evening News — level Subsystem B complete: detune, progress, win UI, 5s return to boot.
+Ship complete (v0.1.0 on GameLauncher). Started Subsystem C — user installed **Blender 5.1.2**.
 
 ## Resume here
 
-- Level loop: boot → room → detune → scrub → win → boot (`room.gd`, `level_endgame_theme.tres`).
-- Spec: live scrub is the level loop; deviation on enter + win validation.
-- Index: [`docs/learning-log.md`](learning-log.md) · kata log: [`katas/godot/01_evening_news/learning-log.md`](../katas/godot/01_evening_news/learning-log.md)
+- **Blender 5.1.2** — all agent guidance must reference [5.1 manual](https://docs.blender.org/manual/en/5.1/), **not** 4.5 LTS. Pin: [`art_assets/blender/README.md`](../art_assets/blender/README.md).
+- Scope: CRT body + room shell in Blender; **knobs stay procedural** in Godot.
+- Step 1: blockout CRT (~0.7 × 0.8 × 1.2 m), save `crt.blend`, export `crt.glb`, apply scale before export.
+- Kata log: [`katas/godot/01_evening_news/learning-log.md`](../katas/godot/01_evening_news/learning-log.md)
 
 ## Do not re-litigate
 
 - Reusable `crt.tscn`; gym = thin wrapper; component API not pub/sub DTO bus for one panel.
-- Live scrubbing is the level loop — not a pre-set-only config gate (spec revised 2026-07-05).
-- Full-screen UI `Control`: anchors full rect + `mouse_filter = Ignore` so 3D knobs receive clicks.
-- `cutoff_hz` not `center_hz`; clamp warning = upstream bug signal.
+- Live scrubbing is the level loop — not a pre-set-only config gate.
 - git-gud = factory; GameLauncher = launch-only integration (no IPC yet).
+- v0.1.0 shipped with primitive meshes — Subsystem C is polish + pipeline, not a ship blocker.
 
 ## Rollover note
 
-Phase 1 MVP loop ships on branch. **Start a new chat** for Blender import or GameLauncher export. Branch: `01-evening-news`.
+None — continue Subsystem C in this thread or start fresh; handover is current.

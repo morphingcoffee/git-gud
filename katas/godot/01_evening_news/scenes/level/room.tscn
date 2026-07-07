@@ -64,6 +64,6 @@ transform = Transform3D(6.2875257, 0, 0, 0, -2.5606795e-07, -0.04, 0, 5.8581514,
 mesh = SubResource("BoxMesh_mpa8s")
 
 [node name="Crt" parent="." unique_id=404698326 instance=ExtResource("2_v2gnk")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.37486565, 0.76167977, -0.10141513)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.37486565, 0.13187927, -0.10141513)
 
 [connection signal="new_state" from="Crt" to="." method="_on_crt_new_state"]

@@ -1,6 +1,6 @@
 # Learning log — 01 Evening News
 
-**Next:** gameplay feel (optimal target tuning) or Subsystem C (Blender CRT mesh)
+**Next:** Subsystem C — CRT blockout → `crt.glb` export → Godot import (room after CRT pipeline proven)
 
 ## Done
 
@@ -23,6 +23,7 @@
 - **Gate 1 revised:** live scrubbing is the level loop; Subsystem B = deviation on enter + win validation, not pre-set lockout.
 - `cutoff_hz` not `center_hz`; clamp warning = upstream bug signal.
 - Effect lookup by index OK for single-instance Bench chain; type-scan helper optional later.
+- **Blender 5.1.2** (5.x) for Subsystem C — agent/UI help must use [5.1 manual](https://docs.blender.org/manual/en/5.1/), not 4.5 LTS docs.
 
 ## Quiz signal
 
