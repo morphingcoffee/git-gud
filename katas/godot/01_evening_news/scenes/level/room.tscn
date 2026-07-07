@@ -3,11 +3,24 @@
 [ext_resource type="Script" uid="uid://b5x0ep5n306kf" path="res://scenes/level/room.gd" id="1_hugou"]
 [ext_resource type="Theme" uid="uid://br5kd3fqgoo6i" path="res://ui/level_endgame_theme.tres" id="2_ojate"]
 [ext_resource type="PackedScene" uid="uid://b8a8swu33e1ca" path="res://scenes/components/crt/crt.tscn" id="2_v2gnk"]
+[ext_resource type="PackedScene" uid="uid://dr1ovmgqarscd" path="res://art/room.glb" id="4_e4yy5"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_mpa8s"]
+[sub_resource type="Environment" id="Environment_mpa8s"]
+background_mode = 1
+background_color = Color(0.047058824, 0.05490196, 0.078431375, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.13500413, 0.15716437, 0.2014746, 1)
+ambient_light_energy = 0.5
+glow_enabled = true
+glow_intensity = 1.5
+glow_strength = 0.5
+glow_hdr_threshold = 0.7
 
 [node name="Room" type="Node3D" unique_id=1031974051]
 script = ExtResource("1_hugou")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1873243187]
+environment = SubResource("Environment_mpa8s")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1105352920]
 
@@ -50,20 +63,12 @@ fov = 69.2
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1165966896]
 transform = Transform3D(0.82630545, 0.47311637, -0.30558178, -0.28120744, 0.8166528, 0.5039848, 0.48799768, -0.3305135, 0.80784845, -12.826893, 11.347484, 21.868744)
-
-[node name="WallFront" type="MeshInstance3D" parent="." unique_id=1052735339]
-transform = Transform3D(6, 0, 0, 0, 2.5, 0, 0, 0, 0.2, 1, 1.25, -0.7206288)
-mesh = SubResource("BoxMesh_mpa8s")
-
-[node name="WallLeft" type="MeshInstance3D" parent="." unique_id=673510085]
-transform = Transform3D(-2.6226832e-07, 0, 0.2, 0, 2.5, 0, -6, 0, -8.742278e-09, -2, 1.25, 2.1797295)
-mesh = SubResource("BoxMesh_mpa8s")
-
-[node name="Floor" type="MeshInstance3D" parent="." unique_id=1422309043]
-transform = Transform3D(6.2875257, 0, 0, 0, -2.5606795e-07, -0.04, 0, 5.8581514, -1.7484555e-09, 1.1544031, 0.100534976, 2.136493)
-mesh = SubResource("BoxMesh_mpa8s")
+visible = false
 
 [node name="Crt" parent="." unique_id=404698326 instance=ExtResource("2_v2gnk")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.37486565, 0.13187927, -0.10141513)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.8139688, 0.0045904517, -0.10141513)
+
+[node name="room" parent="." unique_id=892219488 instance=ExtResource("4_e4yy5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.0005841, -0.0054154396, 2.1529737)
 
 [connection signal="new_state" from="Crt" to="." method="_on_crt_new_state"]
