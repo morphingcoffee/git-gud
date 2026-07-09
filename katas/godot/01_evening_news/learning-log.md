@@ -1,6 +1,6 @@
 # Learning log — 01 Evening News
 
-**Next:** room wall + floor materials in Godot (`room.glb` surface overrides); then optional v0.2.0 ship
+**Next:** optional v0.2.0 ship (GameLauncher catalog, tag `evening_news-v0.2.0`, CI export)
 
 ## Done
 
@@ -13,11 +13,10 @@
 | 3D knobs | Reusable `knob.tscn`; drag → fraction → CRT setters; `new_state` syncs gym sliders |
 | Level MVP | `room.tscn` + Subsystem B: detune on enter, progress, win label, 5s → boot |
 | Ship v0.1.0 | GameLauncher catalog; CI export; project version bumped to **0.2.0** post-release |
-| Subsystem C (partial) | `crt.blend` + `room.blend` (flat under `art_assets/blender/01_evening_news/`); `crt.glb` (body + screen meshes) + `room.glb`; level atmosphere — `WorldEnvironment`, glow, omni on `Crt`, emissive screen material |
+| Subsystem C | `crt.blend` + `room.blend`; `crt.glb` + `room.glb` (per-face UVs); `room_floor.tres` / `room_wall.tres` (Poly Haven 1K PBR + albedo tint); surface overrides on `room` instance; `WorldEnvironment` + glow + omni + emissive screen |
 
 ## Near future (not blocking)
 
-- Room wall/floor `.tres` materials (next session).
 - Narrative re-tune trigger (Phase 2).
 
 ## Decisions
@@ -29,6 +28,8 @@
 - **Blender 5.1.2** (5.x) for Subsystem C — agent/UI help must use [5.1 manual](https://docs.blender.org/manual/en/5.1/), not 4.5 LTS docs.
 - **Art pipeline:** `.blend` masters in `art_assets/`; export `.glb` once to `katas/godot/…/art/` (no duplicate `exports/` copy required).
 - **Lighting:** `WorldEnvironment` on level only; emission on mesh ≠ Glow — omni/glow are scene-wide, material overrides are per mesh.
+- **Materials in Godot:** textures from Poly Haven 1K ZIP (Diffuse + Rough + Normal GL); Blender UV backdrop only — no shipped Blender materials. `art/textures/ATTRIBUTION.md` for credits (CC0).
+- **Room UVs:** per visible face in Edit Mode (not whole-cube unwrap); finalize dimensions in edit mode + apply scale before unwrap.
 
 ## Quiz signal
 
@@ -42,6 +43,8 @@
 - **Emission** brightens a surface; **Glow** (Environment) post-processes bloom on bright pixels.
 - Blender Z-up → glTF/Godot Y-up via exporter **+Y Up** (default).
 - **Editable Children:** material on `Screen` mesh only; omni still lights whole corner.
+- **Albedo Color** multiplies albedo texture (tint for mood); not shine/glow/normal.
+- **UV stretch** = world face aspect ≠ UV island aspect; `StandardMaterial3D` has offset/scale only — no UV rotation.
 
 ---
 

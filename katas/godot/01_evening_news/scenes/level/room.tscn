@@ -4,6 +4,8 @@
 [ext_resource type="Theme" uid="uid://br5kd3fqgoo6i" path="res://ui/level_endgame_theme.tres" id="2_ojate"]
 [ext_resource type="PackedScene" uid="uid://b8a8swu33e1ca" path="res://scenes/components/crt/crt.tscn" id="2_v2gnk"]
 [ext_resource type="PackedScene" uid="uid://dr1ovmgqarscd" path="res://art/room.glb" id="4_e4yy5"]
+[ext_resource type="Material" uid="uid://usa3cmkjpdah" path="res://art/materials/room_floor.tres" id="5_ekf4n"]
+[ext_resource type="Material" uid="uid://djd03obtkl7hs" path="res://art/materials/room_wall.tres" id="6_vy6tg"]
 
 [sub_resource type="Environment" id="Environment_mpa8s"]
 background_mode = 1
@@ -71,4 +73,15 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.81
 [node name="room" parent="." unique_id=892219488 instance=ExtResource("4_e4yy5")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.0005841, -0.0054154396, 2.1529737)
 
+[node name="Floor" parent="room" index="0" unique_id=817444312]
+surface_material_override/0 = ExtResource("5_ekf4n")
+
+[node name="Wall1" parent="room" index="1" unique_id=1426947894]
+surface_material_override/0 = ExtResource("6_vy6tg")
+
+[node name="Wall2" parent="room" index="2" unique_id=1841006081]
+surface_material_override/0 = ExtResource("6_vy6tg")
+
 [connection signal="new_state" from="Crt" to="." method="_on_crt_new_state"]
+
+[editable path="room"]
