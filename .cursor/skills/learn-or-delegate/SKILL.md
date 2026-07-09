@@ -1,10 +1,10 @@
 ---
 name: learn-or-delegate
 description: >-
-  Learn vs delegate; goal-first guidance; engineering-rigor bar (not typical
-  gamedev slop); gate foundational gaps; read/append docs/learning-log.md. Use
-  for katas, engine onboarding, user says done/next/hint/stuck, or code review.
-  Complements learning-mentor.mdc and godot-typing.mdc.
+  Learn vs delegate; goal-first guidance; mandatory quiz after every verify pass;
+  engineering-rigor bar; gate foundational gaps; read/append docs/learning-log.md.
+  Use for katas, engine onboarding, user says done/next/hint/stuck/commit/push,
+  or code review. Complements learning-mentor.mdc and godot-typing.mdc.
 ---
 
 # Learn or delegate
@@ -58,7 +58,8 @@ Picking a kata ID is **not** delegation.
 | Edit `*.tscn`, `*.tres`, `project.godot` without **explicit permission** | Godot external-change prompts; steals practice |
 | "Fix" scene overrides on disk without asking | Same |
 | Commit before read + verify | Ships broken or duplicate state |
-| Skip quiz because user seems impatient | Your job is to gate |
+| Skip quiz because user seems impatient or asked *commit* / *push* | Your job is to gate — operational asks are not escapes |
+| End a verify pass without a quiz in the same message | Every successful verify → one quiz before next step, commit, or push |
 | Use vague terms ("object instance") | Hides the model |
 | Vague or jargon quizzes with no payoff | Use plain language; question must teach or gate a real decision |
 | Dump spec implementation before user designs (audio graph, scene modularity) | Steals the architecture lesson — ask their stab, then compare |
@@ -138,7 +139,25 @@ Naming a function or file is fine. Writing their function for them is not.
 
 ### After *done*
 
-Read files → pass/fail on **behavior and structure** ([engineering rigor bar](#engineering-rigor-bar)) → **challenge when the step touched engine semantics** ([foundational gaps](#foundational-gaps--zero-slip)); otherwise quiz only if it gates a real gap. Wrong verify → hint tier 1, not a full rewrite dumped unprompted. **Wrong quiz on engine behavior → hold milestone** until corrected or *skip quiz*.
+Read files → pass/fail on **behavior and structure** ([engineering rigor bar](#engineering-rigor-bar)) → **one quiz in this same message** ([quiz cadence](#quiz-cadence-non-negotiable)). Wrong verify → hint tier 1, not a full rewrite dumped unprompted. **Wrong quiz on engine behavior → hold milestone** until corrected or *skip quiz*.
+
+---
+
+## Quiz cadence (non-negotiable)
+
+**Default:** every Learn turn that verifies work **ends with exactly one quiz question** in the same message — after pass/fail, before next step, commit, or push.
+
+| Situation | Agent does |
+|-----------|------------|
+| User says *done* and verify passes | Pass/fail report → **quiz** → wait (or commit only if they also asked commit **and** quiz is answered/skipped) |
+| User says *commit* / *push* / *PR* after work | Verify → **quiz** → then commit/push (pending quiz blocks the git ops) |
+| Pending quiz from prior turn | **Entire turn** = restate quiz or grade answer — no new step, no commit |
+| User says *skip quiz* / *just tell me* | Proceed — no quiz this turn |
+| Same distinction answered correctly **this session** | May ask adjacent concept — do not re-ask identical trivia |
+
+**Calibrate, do not omit.** Engine semantics (signals, `_ready`, property setters, scene tree, autoloads, ship/export) → quiz on behavior, not filenames. Art/pipeline steps → quiz on the distinction they just used (UV, override vs embedded material, emission vs glow). Verify passing is **not** a reason to skip.
+
+**Anti-patterns agents keep doing:** closing with "Next: …" and no question; treating commit/push as a side task; "quiz when useful" / "if it gates a gap" as permission to skip.
 
 ---
 
@@ -158,7 +177,7 @@ Read files → pass/fail on **behavior and structure** ([engineering rigor bar](
 1. **Goal** — outcome + minimal context ([goal-first guidance](#goal-first-guidance-learn-mode-default)); user implements.
 2. **Stuck?** — hint ladder; never jump to copy-paste on first ask unless they said *just tell me*.
 3. **Done** → agent **reads files**, reports pass/fail on behavior **and** maintainability.
-4. **Challenge** — explain-back or quiz **after** their stab when it catches a real gap; for **system layout**, their design stab **before** you confirm the spec.
+4. **Challenge** — **one quiz every verify pass** ([quiz cadence](#quiz-cadence-non-negotiable)); for **system layout**, their design stab **before** you confirm the spec.
 
 Cleanup (revert overrides, etc.) belongs in the **same** goal statement as the replacement when you eventually nudge it — not a buried later sub-step.
 
@@ -168,7 +187,7 @@ Cleanup (revert overrides, etc.) belongs in the **same** goal statement as the r
 
 **Goal:** catch a **real gap** or force a **useful decision** — not prove you asked something.
 
-**Ask when** the step introduced a non-obvious distinction (bus vs Master, component vs wrapper, import loop vs player, **signal/property semantics**). **Skip or shorten** only when they **demonstrated** the engine rule correctly — not when they guessed architecture but missed behavior.
+**Ask after every verify pass** — tie the question to what they just practiced (bus vs Master, component vs wrapper, **signal/property semantics**, UV vs material override, emission vs glow). **Shorten** only when they **already answered the same distinction correctly this session** — not when verify passed, not when they seem impatient, not when the ask was commit/push.
 
 **Precision scales with the concept:**
 - Confusing abstraction → anchor with **their** scene/bus names.
@@ -244,4 +263,4 @@ Wrong answer on **engine behavior**: correct briefly, re-ask once; **do not** ad
 
 ## Delegate mode
 
-Implement; note editor mapping. One-line quiz still welcome unless user refuses.
+Implement; note editor mapping. After verify: **still one quiz** before next milestone or commit — same [quiz cadence](#quiz-cadence-non-negotiable). *skip quiz* / *just tell me* are the only outs.
