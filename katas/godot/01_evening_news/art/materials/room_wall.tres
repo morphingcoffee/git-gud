@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://djd03obtkl7hs"]
+
+[ext_resource type="Texture2D" uid="uid://mohrkm7dhwp7" path="res://art/textures/red_brick_diff_1k.jpg" id="1_sla0r"]
+[ext_resource type="Texture2D" uid="uid://dir4ffy15d88o" path="res://art/textures/red_brick_ao_1k.jpg" id="2_ai7ql"]
+[ext_resource type="Texture2D" uid="uid://0hwnw7mr2sy3" path="res://art/textures/red_brick_nor_gl_1k.jpg" id="3_ln7jb"]
+[ext_resource type="Texture2D" uid="uid://25akbaefiq3w" path="res://art/textures/red_brick_rough_1k.jpg" id="4_eqi2w"]
+
+[resource]
+albedo_color = Color(0.627451, 0.5019608, 0.4392157, 1)
+albedo_texture = ExtResource("1_sla0r")
+roughness_texture = ExtResource("4_eqi2w")
+normal_enabled = true
+normal_texture = ExtResource("3_ln7jb")
+ao_enabled = true
+ao_texture = ExtResource("2_ai7ql")
+uv1_scale = Vector3(2, 2, 2)

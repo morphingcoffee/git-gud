@@ -2,10 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cdyv5ct60fchu" path="res://scenes/components/crt/crt.gd" id="1_n23b6"]
 [ext_resource type="AudioStream" uid="uid://ci4pah0dqtvb7" path="res://audio/822361__denispavlovmusic__denis-pavlov_smooth-jazz-loop_80bpm.ogg" id="2_c5oid"]
+[ext_resource type="PackedScene" uid="uid://y67emx06cll8" path="res://art/crt.glb" id="3_c5oid"]
 [ext_resource type="PackedScene" uid="uid://dx1rnd0nre70u" path="res://scenes/components/crt/knob.tscn" id="3_uvdh5"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_mpa8s"]
-size = Vector3(0.73339844, 0.83703613, 1.2296143)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c5oid"]
+albedo_color = Color(0.101960786, 0.101960786, 0.13333334, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uvdh5"]
+emission_enabled = true
+emission = Color(1, 0.6666667, 0.33333334, 1)
+emission_energy_multiplier = 6.0
 
 [node name="Crt" type="Node3D" unique_id=404698326]
 script = ExtResource("1_n23b6")
@@ -15,19 +21,35 @@ stream = ExtResource("2_c5oid")
 autoplay = true
 bus = &"Bench"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=365195417]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.133, -0.081, 0)
-mesh = SubResource("BoxMesh_mpa8s")
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1327742738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6371895, 0.48537812, 0.04761018)
+light_color = Color(1, 0.6666667, 0.33333334, 1)
+light_energy = 1.5
+light_size = 0.1
+light_specular = 1.0
+omni_range = 4.0
+omni_attenuation = 1.5
+
+[node name="CrtBody" parent="." unique_id=1074314202 instance=ExtResource("3_c5oid")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.118581295, 0, -0.024498105)
+
+[node name="CrtBody" parent="CrtBody" index="0" unique_id=336792492]
+surface_material_override/0 = SubResource("StandardMaterial3D_c5oid")
+
+[node name="Screen" parent="CrtBody" index="1" unique_id=40810186]
+surface_material_override/0 = SubResource("StandardMaterial3D_uvdh5")
 
 [node name="Knob1" parent="." unique_id=876122294 instance=ExtResource("3_uvdh5")]
-transform = Transform3D(-4.371139e-09, 0.025, 0, -0.1, -1.0927848e-09, 0, 0, 0, 0.1, 0.5128809, 0.04365775, -0.48306978)
+transform = Transform3D(-4.371139e-09, 0.025, 0, -0.1, -1.0927848e-09, 0, 0, 0, 0.1, 0.5128809, 0.56433076, -0.46794266)
 
 [node name="Knob2" parent="." unique_id=1310842892 instance=ExtResource("3_uvdh5")]
-transform = Transform3D(-4.371139e-09, 0.025, 0, -0.1, -1.0927848e-09, 0, 0, 0, 0.1, 0.5128809, -0.093519956, -0.48306978)
+transform = Transform3D(-4.371139e-09, 0.025, 0, -0.1, -1.0927848e-09, 0, 0, 0, 0.1, 0.5128809, 0.42715308, -0.46794266)
 
 [node name="Knob3" parent="." unique_id=2140887436 instance=ExtResource("3_uvdh5")]
-transform = Transform3D(-4.371139e-09, 0.025, 0, -0.1, -1.0927848e-09, 0, 0, 0, 0.1, 0.5128809, -0.24369666, -0.48306978)
+transform = Transform3D(-4.371139e-09, 0.025, 0, -0.1, -1.0927848e-09, 0, 0, 0, 0.1, 0.5128809, 0.27697638, -0.46794266)
 
 [connection signal="knob_rotated" from="Knob1" to="." method="_on_knob_rotated" flags=18]
 [connection signal="knob_rotated" from="Knob2" to="." method="_on_knob_rotated" flags=18]
 [connection signal="knob_rotated" from="Knob3" to="." method="_on_knob_rotated" flags=18]
+
+[editable path="CrtBody"]

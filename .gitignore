@@ -32,8 +32,11 @@ art_assets/**/*.autosave
 # Godot 4.x — katas/godot/
 # ==============================================================================
 katas/godot/**/.godot/
+katas/godot/**/build/
 katas/godot/**/builds/
 katas/godot/**/export/
+# README/docs screenshots — track .png; .import sidecars regenerate on project open
+katas/godot/**/docs/**/*.import
 
 # ==============================================================================
 # Unity — katas/unity/

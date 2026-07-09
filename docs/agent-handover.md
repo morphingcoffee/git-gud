@@ -1,31 +1,30 @@
 # Agent handover
 
-Updated: 2026-07-05 · branch: `01-evening-news`
+Updated: 2026-07-09 · branch: `01-evening-news`
 
 ## Active workstream
 
-- Kata: 01_evening_news (level — Phase 1 MVP loop done)
+- Kata: 01_evening_news — v0.2.0 ship (optional)
 - Mode: Learn
-- Next: gameplay feel (optimal tuning) or Subsystem C (Blender CRT mesh)
+- Next: optional v0.2.0 ship (GameLauncher catalog, tag `evening_news-v0.2.0`, CI export)
 
 ## This chat was doing
 
-01 Evening News — level Subsystem B complete: detune, progress, win UI, 5s return to boot.
+Subsystem C materials complete: Poly Haven floor + brick PBR, `room_floor.tres` / `room_wall.tres`, Blender per-face UVs, albedo mood tint, texture attributions. Verify + learning-log + README status update.
 
 ## Resume here
 
-- Level loop: boot → room → detune → scrub → win → boot (`room.gd`, `level_endgame_theme.tres`).
-- Spec: live scrub is the level loop; deviation on enter + win validation.
-- Index: [`docs/learning-log.md`](learning-log.md) · kata log: [`katas/godot/01_evening_news/learning-log.md`](../katas/godot/01_evening_news/learning-log.md)
+- **Done:** Subsystem C — `room.glb` UVs, materials, `room.tscn` overrides, `art/textures/ATTRIBUTION.md`.
+- **Ship when ready:** project `config/version` already **0.2.0** — tag, GameLauncher catalog, CI per [`katas/godot/01_evening_news/README.md`](../katas/godot/01_evening_news/README.md).
+- Kata log: [`katas/godot/01_evening_news/learning-log.md`](../katas/godot/01_evening_news/learning-log.md)
 
 ## Do not re-litigate
 
-- Reusable `crt.tscn`; gym = thin wrapper; component API not pub/sub DTO bus for one panel.
-- Live scrubbing is the level loop — not a pre-set-only config gate (spec revised 2026-07-05).
-- Full-screen UI `Control`: anchors full rect + `mouse_filter = Ignore` so 3D knobs receive clicks.
-- `cutoff_hz` not `center_hz`; clamp warning = upstream bug signal.
-- git-gud = factory; GameLauncher = launch-only integration (no IPC yet).
+- Knobs stay procedural in Godot; screen is separate mesh in `crt.glb`.
+- `WorldEnvironment` lives on **level** (`room.tscn`), not `crt.tscn`.
+- Materials authored in Godot (`.tres` overrides), not embedded in glTF.
+- git-gud = factory; GameLauncher = launch-only.
 
 ## Rollover note
 
-Phase 1 MVP loop ships on branch. **Start a new chat** for Blender import or GameLauncher export. Branch: `01-evening-news`.
+Good point to **start a new chat** for v0.2.0 ship work — handover is current. Branch: `01-evening-news`.

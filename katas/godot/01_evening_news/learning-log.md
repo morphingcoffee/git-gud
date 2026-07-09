@@ -1,6 +1,6 @@
 # Learning log — 01 Evening News
 
-**Next:** gameplay feel (optimal target tuning) or Subsystem C (Blender CRT mesh)
+**Next:** optional v0.2.0 ship (GameLauncher catalog, tag `evening_news-v0.2.0`, CI export)
 
 ## Done
 
@@ -12,10 +12,12 @@
 | Gym dev UI | `dsp_bench.gd` + `CanvasLayer`/`Control` sliders; pull init; wires to `Crt` setters |
 | 3D knobs | Reusable `knob.tscn`; drag → fraction → CRT setters; `new_state` syncs gym sliders |
 | Level MVP | `room.tscn` + Subsystem B: detune on enter, progress, win label, 5s → boot |
+| Ship v0.1.0 | GameLauncher catalog; CI export; project version bumped to **0.2.0** post-release |
+| Subsystem C | `crt.blend` + `room.blend`; `crt.glb` + `room.glb` (per-face UVs); `room_floor.tres` / `room_wall.tres` (Poly Haven 1K PBR + albedo tint); surface overrides on `room` instance; `WorldEnvironment` + glow + omni + emissive screen |
 
 ## Near future (not blocking)
 
-- Blender CRT/room meshes (Subsystem C); narrative re-tune trigger (Phase 2).
+- Narrative re-tune trigger (Phase 2).
 
 ## Decisions
 
@@ -23,6 +25,11 @@
 - **Gate 1 revised:** live scrubbing is the level loop; Subsystem B = deviation on enter + win validation, not pre-set lockout.
 - `cutoff_hz` not `center_hz`; clamp warning = upstream bug signal.
 - Effect lookup by index OK for single-instance Bench chain; type-scan helper optional later.
+- **Blender 5.1.2** (5.x) for Subsystem C — agent/UI help must use [5.1 manual](https://docs.blender.org/manual/en/5.1/), not 4.5 LTS docs.
+- **Art pipeline:** `.blend` masters in `art_assets/`; export `.glb` once to `katas/godot/…/art/` (no duplicate `exports/` copy required).
+- **Lighting:** `WorldEnvironment` on level only; emission on mesh ≠ Glow — omni/glow are scene-wide, material overrides are per mesh.
+- **Materials in Godot:** textures from Poly Haven 1K ZIP (Diffuse + Rough + Normal GL); Blender UV backdrop only — no shipped Blender materials. `art/textures/ATTRIBUTION.md` for credits (CC0).
+- **Room UVs:** per visible face in Edit Mode (not whole-cube unwrap); finalize dimensions in edit mode + apply scale before unwrap.
 
 ## Quiz signal
 
@@ -32,6 +39,12 @@
 - `Range.value =` in script emits `value_changed`; init uses `set_value_no_signal`.
 - `$NodePath` infers `Node`; `class_name Crt` + typed `@onready` for gym wiring.
 - Component API: gym pull-init in `_ready()`; no push signal from child CRT.
+- glTF: **Apply Modifiers** bakes bevel into mesh; sharp corners with export settings correct → fix **Blender source**, not re-toggle export.
+- **Emission** brightens a surface; **Glow** (Environment) post-processes bloom on bright pixels.
+- Blender Z-up → glTF/Godot Y-up via exporter **+Y Up** (default).
+- **Editable Children:** material on `Screen` mesh only; omni still lights whole corner.
+- **Albedo Color** multiplies albedo texture (tint for mood); not shine/glow/normal.
+- **UV stretch** = world face aspect ≠ UV island aspect; `StandardMaterial3D` has offset/scale only — no UV rotation.
 
 ---
 
