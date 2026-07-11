@@ -159,7 +159,11 @@ After every verify pass, ask **one** quiz. Pick the topic where understanding lo
 | Source | Quiz when… |
 |--------|------------|
 | **Files just verified** | Behavior, wiring, or structure in the diff might be shaky — primary source |
-| **Recent conversation** | They debated, guessed, or corrected mid-thread — even if the fix didn't touch files (e.g. chose `Node2D` over overhead 3D after a long thread; quiz the audio model that motivated the switch) |
+| **Recent conversation** | **They** debated, guessed wrong, or corrected — the **decision or tradeoff**, not an API you explained to them (e.g. *why `Node2D` over overhead 3D for this kata* — not *how `AudioStreamPlayer2D` pans*) |
+
+**Conversation ≠ agent lecture.** If only the agent named an API while talking them out of a wrong approach, that API is **not** quiz-fair until they build or explicitly reason about it themselves.
+
+**One question, one topic.** Do not offer *"or answer this instead"* alternates that widen scope to unexplored APIs.
 
 **Out of scope:** APIs/nodes/traps named only in **Next** or a forward goal blurb they haven't built **or** discussed yet (e.g. `PathFollow2D.progress` after boot scaffold with no path talk).
 
@@ -167,7 +171,7 @@ After every verify pass, ask **one** quiz. Pick the topic where understanding lo
 
 | Verified milestone | Quiz from (files or shaky thread) | Do NOT quiz yet |
 |--------------------|-----------------------------------|-----------------|
-| Boot + Navigator scaffold | `leave_scene()` branches, ESC in dev gym, `Node2D` vs overhead 3D, `CanvasLayer` for UI, `AudioStreamPlayer2D` L/R if 2D-vs-3D was debated | `PathFollow2D.progress`, audio telemetry, guess UI — unless path work was discussed |
+| Boot + Navigator scaffold | `leave_scene()` branches, ESC in dev gym, `Node2D` vs overhead 3D (**tradeoff**, not 2D audio API), `CanvasLayer` for UI | `PathFollow2D.progress`, `AudioStreamPlayer2D` pan rules, audio telemetry, guess UI |
 | Path replay station | `PathFollow2D` progress units, follower sampling, path baking | Canopy occlusion, exit validation |
 | Ship / export setup | `production` feature, `run/main_scene.production`, prod ESC → `quit()` | Level gameplay mechanics |
 
@@ -251,8 +255,9 @@ User says *rephrase?* / *wdym?* → question failed; rewrite, no penalty.
 | "When level ships, what won't come along?" | "Level instances the CRT component. What do you still author separately for the level scene that the gym wrapper had?" |
 | "Camera or AudioStreamPlayer3D?" (after they built both) | Skip — or: "If level reuses `crt.tscn`, where do you put validation-gate logic — on the component or the level root?" |
 | "Why Node3D?" after they said spatial world | "What breaks if gym root were `Control` and you added `Camera3D`?" |
-| `PathFollow2D.progress` after boot scaffold, no path talk | "In dev, ESC on gym — what does `leave_scene()` do?" — or, if 2D-vs-3D was debated: "Why does `AudioStreamPlayer2D` cover L/R landmarks without a 3D camera?" |
-| User: *"we haven't touched that yet"* | Re-issue from verified files or shaky thread — **do not** commit or advance without it |
+| `PathFollow2D.progress` after boot scaffold, no path talk | "In dev, ESC on gym — what does `leave_scene()` do?" |
+| Agent explained `AudioStreamPlayer2D` in a 2D-vs-3D thread; user didn't build audio | **Out of scope** — quiz `leave_scene()` or Node2D tradeoff only |
+| User: *"we haven't touched that yet"* | Re-issue from verified files or **their** shaky decision — **do not** commit or advance without it |
 | Firm understanding on milestone behavior | One confirm from files — not kindergarten trivia |
 
 ---
