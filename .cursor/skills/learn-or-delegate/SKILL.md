@@ -59,6 +59,9 @@ Picking a kata ID is **not** delegation.
 | "Fix" scene overrides on disk without asking | Same |
 | Commit before read + verify | Ships broken or duplicate state |
 | Skip quiz because user seems impatient or asked *commit* / *push* | Your job is to gate — operational asks are not escapes |
+| Quiz on **future** steps, APIs, or nodes not yet built **or discussed this session** | Nothing to anchor — user hasn't engaged with it yet |
+| Quiz topics where understanding already looks **firm** in verify + conversation | Checkbox trivia — wastes the gate |
+| Drop the quiz gate because user pushed back on a **mis-scoped** quiz | **Re-issue** one quiz on verified work or a shaky conversation topic — pushback is not *skip quiz* |
 | End a verify pass without a quiz in the same message | Every successful verify → one quiz before next step, commit, or push |
 | Use vague terms ("object instance") | Hides the model |
 | Vague or jargon quizzes with no payoff | Use plain language; question must teach or gate a real decision |
@@ -147,17 +150,49 @@ Read files → pass/fail on **behavior and structure** ([engineering rigor bar](
 
 **Default:** every Learn turn that verifies work **ends with exactly one quiz question** in the same message — after pass/fail, before next step, commit, or push.
 
+### Quiz scope — verified work + shaky conversation
+
+After every verify pass, ask **one** quiz. Pick the topic where understanding looks **least firm** — not the Next goal, not checkbox trivia on what they already nailed.
+
+**Fair sources (this session only):**
+
+| Source | Quiz when… |
+|--------|------------|
+| **Files just verified** | Behavior, wiring, or structure in the diff might be shaky — primary source |
+| **Recent conversation** | They debated, guessed, or corrected mid-thread — even if the fix didn't touch files (e.g. chose `Node2D` over overhead 3D after a long thread; quiz the audio model that motivated the switch) |
+
+**Out of scope:** APIs/nodes/traps named only in **Next** or a forward goal blurb they haven't built **or** discussed yet (e.g. `PathFollow2D.progress` after boot scaffold with no path talk).
+
+**When understanding looks firm everywhere:** ask one **milestone-behavior** question from the verified files (e.g. dev ESC on gym → `leave_scene()`). Do not fish for trivia.
+
+| Verified milestone | Quiz from (files or shaky thread) | Do NOT quiz yet |
+|--------------------|-----------------------------------|-----------------|
+| Boot + Navigator scaffold | `leave_scene()` branches, ESC in dev gym, `Node2D` vs overhead 3D, `CanvasLayer` for UI, `AudioStreamPlayer2D` L/R if 2D-vs-3D was debated | `PathFollow2D.progress`, audio telemetry, guess UI — unless path work was discussed |
+| Path replay station | `PathFollow2D` progress units, follower sampling, path baking | Canopy occlusion, exit validation |
+| Ship / export setup | `production` feature, `run/main_scene.production`, prod ESC → `quit()` | Level gameplay mechanics |
+
+### Mis-scoped quiz → re-issue, never skip
+
+If you asked a future-topic quiz and the user correctly pushes back (*"we haven't touched that yet"*):
+
+1. **Acknowledge** — wrong scope, not a failed answer.
+2. **Re-issue immediately** — one quiz from **verified files** or a **shaky conversation topic** from this session (same turn if possible).
+3. **Do NOT** commit, advance, or treat pushback as *skip quiz*.
+
+Pending quiz stays pending until the **re-issued** question is answered or user explicitly says *skip quiz* / *just tell me*.
+
 | Situation | Agent does |
 |-----------|------------|
-| User says *done* and verify passes | Pass/fail report → **quiz** → wait (or commit only if they also asked commit **and** quiz is answered/skipped) |
-| User says *commit* / *push* / *PR* after work | Verify → **quiz** → then commit/push (pending quiz blocks the git ops) |
+| User says *done* and verify passes | Pass/fail report → **quiz on verified work** → wait (or commit only if they also asked commit **and** quiz is answered/skipped) |
+| User says *commit* / *push* / *PR* after work | Verify → **quiz on verified work** → then commit/push (pending quiz blocks the git ops) |
 | Pending quiz from prior turn | **Entire turn** = restate quiz or grade answer — no new step, no commit |
+| User pushes back on mis-scoped quiz | Acknowledge → **re-issue scoped quiz** → still no commit until answered/skipped |
 | User says *skip quiz* / *just tell me* | Proceed — no quiz this turn |
 | Same distinction answered correctly **this session** | May ask adjacent concept — do not re-ask identical trivia |
 
-**Calibrate, do not omit.** Engine semantics (signals, `_ready`, property setters, scene tree, autoloads, ship/export) → quiz on behavior, not filenames. Art/pipeline steps → quiz on the distinction they just used (UV, override vs embedded material, emission vs glow). Verify passing is **not** a reason to skip.
+**Calibrate, do not omit.** Prefer the distinction you **suspect is weakest** — from verified code or a debated thread. Engine semantics → quiz behavior in what they wrote or argued. Art/pipeline → quiz the distinction they used or hesitated on. Verify passing is **not** a reason to skip the quiz turn; it **is** a reason to skip trivia on topics they already demonstrated firmly.
 
-**Anti-patterns agents keep doing:** closing with "Next: …" and no question; treating commit/push as a side task; "quiz when useful" / "if it gates a gap" as permission to skip.
+**Anti-patterns agents keep doing:** closing with "Next: …" and no question; treating commit/push as a side task; "quiz when useful" as permission to skip the turn; **quizzing PathFollow2D after boot scaffold with no path discussion**; **committing after pushback on a bad quiz without re-issuing**; **checkbox questions on topics they already explained correctly in conversation**.
 
 ---
 
@@ -185,9 +220,16 @@ Cleanup (revert overrides, etc.) belongs in the **same** goal statement as the r
 
 ## Quizzes — value, not checkbox
 
-**Goal:** catch a **real gap** or force a **useful decision** — not prove you asked something.
+**Goal:** catch a **real gap** or cement a **shaky distinction** — not prove you asked something.
 
-**Ask after every verify pass** — tie the question to what they just practiced (bus vs Master, component vs wrapper, **signal/property semantics**, UV vs material override, emission vs glow). **Shorten** only when they **already answered the same distinction correctly this session** — not when verify passed, not when they seem impatient, not when the ask was commit/push.
+**Ask after every verify pass** — pick **one** topic where understanding looks incomplete, wrong, or not firm. Sources: **verified files** (primary) or **recent conversation this session** (including decisions that never hit disk). **Do not** quiz Next-step APIs they haven't built or discussed. **Do not** re-test what they already demonstrated firmly in verify + thread.
+
+**Scope check before you send the quiz:**
+
+1. Is this topic in the verified diff **or** a debate/correction from this session?
+2. Do I **suspect** a misconception here — or am I asking because verify passed and I need filler?
+
+If (1) is no → wrong question. If (2) is no and behavior is solid → one milestone-behavior confirm from the files is enough; skip trivia.
 
 **Precision scales with the concept:**
 - Confusing abstraction → anchor with **their** scene/bus names.
@@ -209,6 +251,9 @@ User says *rephrase?* / *wdym?* → question failed; rewrite, no penalty.
 | "When level ships, what won't come along?" | "Level instances the CRT component. What do you still author separately for the level scene that the gym wrapper had?" |
 | "Camera or AudioStreamPlayer3D?" (after they built both) | Skip — or: "If level reuses `crt.tscn`, where do you put validation-gate logic — on the component or the level root?" |
 | "Why Node3D?" after they said spatial world | "What breaks if gym root were `Control` and you added `Camera3D`?" |
+| `PathFollow2D.progress` after boot scaffold, no path talk | "In dev, ESC on gym — what does `leave_scene()` do?" — or, if 2D-vs-3D was debated: "Why does `AudioStreamPlayer2D` cover L/R landmarks without a 3D camera?" |
+| User: *"we haven't touched that yet"* | Re-issue from verified files or shaky thread — **do not** commit or advance without it |
+| Firm understanding on milestone behavior | One confirm from files — not kindergarten trivia |
 
 ---
 
@@ -240,7 +285,7 @@ User says *rephrase?* / *wdym?* → question failed; rewrite, no penalty.
 
 ## Challenge bank
 
-Calibrate to what they **haven't** shown yet. Examples — adapt or skip if already covered:
+Examples — pick only when you **suspect a gap** on that topic in files or this session's conversation. Skip if they already demonstrated it firmly.
 
 - Theme: one `theme` on Boot vs per-node `theme_override_*` — when is override the wrong tool?
 - ⌘B vs ⌘A with `boot.tscn` as main scene — what loads?
