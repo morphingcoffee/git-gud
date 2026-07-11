@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c6ogk5lk50yrw"]
+
+[ext_resource type="Script" uid="uid://cj205qn4rx1re" path="res://scenes/level/level.gd" id="1_h3e3j"]
+
+[node name="Level" type="Node2D" unique_id=836934493]
+script = ExtResource("1_h3e3j")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1401758874]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1093729288]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=322683315]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Level"

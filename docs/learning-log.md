@@ -2,12 +2,12 @@
 
 Per-kata progress lives **next to the project**, not here.
 
-**Active:** `01_evening_news` → [`katas/godot/01_evening_news/learning-log.md`](../katas/godot/01_evening_news/learning-log.md)
+**Active:** `02_under_ceiba_canopy` → [`katas/godot/02_under_ceiba_canopy/learning-log.md`](../katas/godot/02_under_ceiba_canopy/learning-log.md)
 
 | Kata | Log |
 |------|-----|
 | 01 Evening News | [`learning-log.md`](../katas/godot/01_evening_news/learning-log.md) |
-| 02 Under Ceiba Canopy | *(create when you start 02)* |
+| 02 Under Ceiba Canopy | [`learning-log.md`](../katas/godot/02_under_ceiba_canopy/learning-log.md) |
 | 03 Cathode Afterglow | *(create when you start 03)* |
 
 ## Switching katas

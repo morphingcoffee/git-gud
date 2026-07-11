@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dkceqa0y02yym"]
+
+[ext_resource type="Theme" uid="uid://chascgkl156k3" path="res://ui/dev_boot_theme.tres" id="1_6ypks"]
+[ext_resource type="Script" uid="uid://nd6edf472lhl" path="res://scenes/boot.gd" id="1_n61mk"]
+
+[node name="Boot" type="Control" unique_id=1873761510]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n61mk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1509580225]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -91.0
+offset_right = 100.0
+offset_bottom = 91.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_6ypks")
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1418188927]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "02 Under the Ceiba Canopy (dev)"
+horizontal_alignment = 1
+
+[node name="GymButton" type="Button" parent="VBoxContainer" unique_id=1397223572]
+layout_mode = 2
+text = "Gym"
+
+[node name="LevelButton" type="Button" parent="VBoxContainer" unique_id=78382114]
+layout_mode = 2
+text = "Level"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1849294949]
+layout_mode = 2
+text = "Quit"
+
+[connection signal="pressed" from="VBoxContainer/GymButton" to="." method="_on_gym_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/LevelButton" to="." method="_on_level_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

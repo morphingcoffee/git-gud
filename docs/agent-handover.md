@@ -1,30 +1,31 @@
 # Agent handover
 
-Updated: 2026-07-09 · branch: `01-evening-news`
+Updated: 2026-07-11 · branch: `main` (start `02-under-ceiba-canopy` for kata work)
 
 ## Active workstream
 
-- Kata: 01_evening_news — v0.2.0 ship (optional)
+- Kata: 02_under_ceiba_canopy — v0.1.0 (not started)
 - Mode: Learn
-- Next: optional v0.2.0 ship (GameLauncher catalog, tag `evening_news-v0.2.0`, CI export)
+- Next: gym — Path replay (Subsystem A)
 
 ## This chat was doing
 
-Subsystem C materials complete: Poly Haven floor + brick PBR, `room_floor.tres` / `room_wall.tres`, Blender per-face UVs, albedo mood tint, texture attributions. Verify + learning-log + README status update.
+Kata switch from 01 → 02. Graduated incubator spec; scaffolded `katas/godot/02_under_ceiba_canopy/` docs + `.gitignore`.
 
 ## Resume here
 
-- **Done:** Subsystem C — `room.glb` UVs, materials, `room.tscn` overrides, `art/textures/ATTRIBUTION.md`.
-- **Ship when ready:** project `config/version` already **0.2.0** — tag, GameLauncher catalog, CI per [`katas/godot/01_evening_news/README.md`](../katas/godot/01_evening_news/README.md).
-- Kata log: [`katas/godot/01_evening_news/learning-log.md`](../katas/godot/01_evening_news/learning-log.md)
+- **01 paused:** v0.2.0 shipped; v0.3.0 not started — resume at [`katas/godot/01_evening_news/learning-log.md`](../katas/godot/01_evening_news/learning-log.md).
+- **02 active:** spec [`incubator/02_under_ceiba_canopy/02_under_ceiba_canopy.md`](../incubator/02_under_ceiba_canopy/02_under_ceiba_canopy.md); kata README + log in `katas/godot/02_under_ceiba_canopy/`.
+- **Scaffold done:** boot / gym / level shells; ship invariants wired.
+- **Gym station 1:** Path replay — car on baked `Path2D`, canopy hidden, no audio/guess UI yet.
 
 ## Do not re-litigate
 
-- Knobs stay procedural in Godot; screen is separate mesh in `crt.glb`.
-- `WorldEnvironment` lives on **level** (`room.tscn`), not `crt.tscn`.
-- Materials authored in Godot (`.tres` overrides), not embedded in glTF.
 - git-gud = factory; GameLauncher = launch-only.
+- Prod win/ESC → `quit()`, not boot — route through `Navigator.leave_scene()`.
+- Gym components in `scenes/components/`; gym scenes are thin wrappers only.
+- No player steering during autonomous run (level gate — gym path replay may show car for debug).
 
 ## Rollover note
 
-Good point to **start a new chat** for v0.2.0 ship work — handover is current. Branch: `01-evening-news`.
+**Start a new chat** for 02 implementation — kata switch. Branch: `02-under-ceiba-canopy` when you branch. Handover is current.

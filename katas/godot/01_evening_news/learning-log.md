@@ -1,6 +1,6 @@
 # Learning log — 01 Evening News
 
-**Next:** optional v0.2.0 ship (GameLauncher catalog, tag `evening_news-v0.2.0`, CI export)
+**Next:** v0.3.0 — not started (Phase 2 narrative re-tune candidate); ship when ready (tag `evening_news-v0.3.0`, CI export, GameLauncher catalog). Or switch to kata 02.
 
 ## Done
 
@@ -12,12 +12,14 @@
 | Gym dev UI | `dsp_bench.gd` + `CanvasLayer`/`Control` sliders; pull init; wires to `Crt` setters |
 | 3D knobs | Reusable `knob.tscn`; drag → fraction → CRT setters; `new_state` syncs gym sliders |
 | Level MVP | `room.tscn` + Subsystem B: detune on enter, progress, win label, 5s → boot |
-| Ship v0.1.0 | GameLauncher catalog; CI export; project version bumped to **0.2.0** post-release |
+| Ship v0.1.0 | GameLauncher catalog; CI export |
 | Subsystem C | `crt.blend` + `room.blend`; `crt.glb` + `room.glb` (per-face UVs); `room_floor.tres` / `room_wall.tres` (Poly Haven 1K PBR + albedo tint); surface overrides on `room` instance; `WorldEnvironment` + glow + omni + emissive screen |
+| Ship v0.2.0 | GameLauncher catalog; CI export; project version bumped to **0.3.0** post-release |
 
 ## Near future (not blocking)
 
 - Narrative re-tune trigger (Phase 2).
+- **Knob turn SFX (polish):** dynamic Gear-Click-like mechanical ticks while dragging 3D knobs — click rate follows player turn speed; volume (and/or pitch) may scale with drag velocity too. Spatial on knob mesh; must not fight the Bench static/DSP chain.
 
 ## Decisions
 

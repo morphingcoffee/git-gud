@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cl04mpi5jcjm"]
+
+[ext_resource type="Script" uid="uid://b12jn2etxiau6" path="res://scenes/gym/gym.gd" id="1_ih2u8"]
+
+[node name="Gym" type="Node2D" unique_id=627032181]
+script = ExtResource("1_ih2u8")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1981388957]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=388622899]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=1449339528]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Gym"
