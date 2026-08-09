@@ -1,0 +1,107 @@
+# Reusable Godot kata export — build artifacts only.
+# Callers live beside this file (see export-evening-news.yml). Deploy to R2 and
+# the catalog happens in morphingcoffee/GameLauncher → tools/deploy/.
+name: Export Godot kata
+
+on:
+  workflow_call:
+    inputs:
+      project_dir:
+        description: Kata project directory, relative to the repo root
+        required: true
+        type: string
+      game_id:
+        description: Artifact name prefix (e.g. evening_news)
+        required: true
+        type: string
+      app_name:
+        description: Exported binary base name, without extension
+        required: true
+        type: string
+      macos_preset:
+        description: Export preset name for macOS
+        required: false
+        default: MacOS Prod
+        type: string
+      windows_preset:
+        description: Export preset name for Windows
+        required: false
+        default: Windows Prod
+        type: string
+      godot_version:
+        description: major.minor.patch-stable — must match config/features in project.godot
+        required: false
+        default: 4.7.0-stable
+        type: string
+
+jobs:
+  export:
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # macOS needs a native runner for the universal .app.
+          - platform: macos-universal
+            runner: macos-14
+            preset: ${{ inputs.macos_preset }}
+            binary: ${{ inputs.app_name }}.app
+          # Windows is cross-exported from Linux (godot-ci pattern): the Windows
+          # runner's GUI godot shim breaks headless export (godotengine/godot#82452).
+          - platform: windows-x64
+            runner: ubuntu-latest
+            preset: ${{ inputs.windows_preset }}
+            binary: ${{ inputs.app_name }}.exe
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ inputs.godot_version }}
+          include-templates: true
+          use-dotnet: false
+
+      - name: Import project assets
+        working-directory: ${{ inputs.project_dir }}
+        run: godot --headless --path . --import --quit-after 5
+
+      - name: Prepare export directory
+        working-directory: ${{ inputs.project_dir }}
+        run: mkdir -p "build/${{ matrix.platform }}"
+
+      - name: Export release
+        working-directory: ${{ inputs.project_dir }}
+        run: godot --headless --path . --export-release "${{ matrix.preset }}"
+
+      - name: Verify export output
+        working-directory: ${{ inputs.project_dir }}
+        run: test -e "build/${{ matrix.platform }}/${{ matrix.binary }}"
+
+      - name: Read project version
+        id: version
+        shell: bash
+        working-directory: ${{ inputs.project_dir }}
+        run: |
+          VERSION=$(grep '^config/version=' project.godot | sed -E 's/^config\/version="([^"]+)".*/\1/')
+          echo "value=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Package game.zip (macOS)
+        if: matrix.platform == 'macos-universal'
+        working-directory: ${{ inputs.project_dir }}/build/${{ matrix.platform }}
+        run: ditto -c -k --sequesterRsrc --keepParent "${{ matrix.binary }}" game.zip
+
+      - name: Package game.zip (Windows)
+        if: matrix.platform == 'windows-x64'
+        working-directory: ${{ inputs.project_dir }}/build/${{ matrix.platform }}
+        run: zip -r game.zip .
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.game_id }}-${{ matrix.platform }}-v${{ steps.version.outputs.value }}
+          path: ${{ inputs.project_dir }}/build/${{ matrix.platform }}/game.zip
+          if-no-files-found: error
