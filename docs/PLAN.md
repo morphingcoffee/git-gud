@@ -23,15 +23,18 @@ No shared local directories. Graduated katas ship to GameLauncher through the ma
 ```text
 /
 ├── .cursor/
-│   ├── rules/               # Agent rules (learning-mentor, git-branches always-on; godot-typing glob-scoped)
-│   └── skills/              # Agent skills (github-actions, github-gh-cli, kata-gym-level, learn-or-delegate, …)
-├── .cursorrules             # Optional root persona — mentor lives in .cursor/rules/ instead
+│   ├── rules/               # Agent rules (learning-mentor, chat-rollover, git-branches always-on; godot-typing glob-scoped)
+│   ├── skills/              # Agent skills (github-actions, github-gh-cli, kata-gym-level, learn-or-delegate)
+│   ├── hooks/               # sessionStart, preCompact, Godot-file guard, quiz gate
+│   └── state/               # Gitignored agent runtime state (pending-quiz)
 ├── .gitignore
 ├── README.md                # Public repo overview
+├── scripts/                 # verify_kata.sh, check_doc_links.sh — run locally and in CI
 ├── docs/
 │   ├── PLAN.md              # This file
 │   ├── agent-handover.md    # Chat rollover state; injected on new composer session
-│   └── learning-log.md      # Index: active kata → per-project learning-log.md
+│   ├── godot-kata-patterns.md  # Pattern (P-*) and trap (T-*) registry
+│   └── learning-log.md      # Index: active kata → per-project learning-log.md (status lives here)
 ├── incubator/               # Specs only — no engine projects here
 │   ├── 01_evening_news/
 │   ├── 02_under_ceiba_canopy/
@@ -39,6 +42,7 @@ No shared local directories. Graduated katas ship to GameLauncher through the ma
 │   └── template.md
 ├── katas/                   # Runnable engine projects
 │   ├── godot/               # Godot 4.x katas (active track)
+│   │   └── _template/       # Golden common/, README, ship checklist — copy for kata N
 │   ├── unity/               # Placeholder — deferred until Path to CoreCLR
 │   └── unrealengine/        # Placeholder — not started
 ├── art_assets/              # Engine-agnostic source art (not engine caches)
@@ -68,11 +72,13 @@ Ship **level** to GameLauncher by default. Ship **gym** only if no level exists 
 
 ## Kata roadmap
 
-| # | ID | Kata path | State | Technical focus |
-|---|-----|-----------|-------|-----------------|
-| 01 | `evening_news` | `katas/godot/01_evening_news` | Incubator | Audio Server DSP, deviation init + live tuning win, Blender import |
-| 02 | `under_ceiba_canopy` | `katas/godot/02_under_ceiba_canopy` | Incubator | `PathFollow2D`, velocity→audio telemetry, exit-guess UI |
-| 03 | `cathode_afterglow` | `katas/godot/03_cathode_afterglow` | Incubator | `RigidBody3D` throws, spatial audio collision matrix, 90s session loop |
+| # | ID | Kata path | Technical focus |
+|---|-----|-----------|-----------------|
+| 01 | `evening_news` | `katas/godot/01_evening_news` | Audio Server DSP, deviation init + live tuning win, Blender import |
+| 02 | `under_ceiba_canopy` | `katas/godot/02_under_ceiba_canopy` | `PathFollow2D`, velocity→audio telemetry, exit-guess UI |
+| 03 | `cathode_afterglow` | `katas/godot/03_cathode_afterglow` | `RigidBody3D` throws, spatial audio collision matrix, 90s session loop |
+
+**Status is not tracked here.** Which kata is active, what shipped, and what comes next live in [`learning-log.md`](learning-log.md) and each kata's own log — one source, no drift.
 
 Which kata graduates first is **user's choice** — no default ordering beyond the numeric IDs in `incubator/`.
 
@@ -112,13 +118,16 @@ Every kata is a **technical drill**, not a full game.
 
 ---
 
-## Cursor persona (`.cursorrules` — planned)
-
-Promote this block to root `.cursorrules` when the first kata lands in `katas/`.
+## Cursor persona
 
 **Socratic Engineering Mentor** — enforce rigorous habits and architectural integrity across katas and asset pipelines.
 
-**Learn or delegate:** always-on mentor rule [`.cursor/rules/learning-mentor.mdc`](../.cursor/rules/learning-mentor.mdc). **Gate every step** on quizzes; **do not edit Godot scenes without explicit permission** — default: user edits, agent verifies. Skill: [learn-or-delegate](../.cursor/skills/learn-or-delegate/SKILL.md).
+The turn loop lives in [`.cursor/rules/learning-mentor.mdc`](../.cursor/rules/learning-mentor.mdc) (always on); detail in the [learn-or-delegate skill](../.cursor/skills/learn-or-delegate/SKILL.md). Two hooks make the two rules that matter mechanical rather than remembered:
+
+| Hook | Effect |
+|------|--------|
+| `preToolUse` → `guard-godot-files.sh` | Asks before the agent writes `.tscn` / `.tres` / `project.godot` / `.import` |
+| `beforeShellExecution` → `quiz-gate.sh` | Asks before `git commit` / `git push` while `.cursor/state/pending-quiz` exists |
 
 ### Pedagogical rules
 
@@ -138,20 +147,22 @@ Promote this block to root `.cursorrules` when the first kata lands in `katas/`.
 
 | File | Role |
 |------|------|
-| `.gitignore` | Git — engine caches, IDE scratch, Blender autosaves |
-| `.cursorignore` | Cursor — hard block on caches + `art_assets/` media (committed but not AI context) |
+| `.gitignore` | Git — engine caches, IDE scratch, Blender autosaves, `.cursor/state/` |
+| `.cursorignore` | Cursor — hard block on caches, `build/`, `*.app/`, `art_assets/` media, `.cursor/state/` |
 
-| Git-ignore / cursor-ignore | Track |
-|----------------------------|-------|
-| `.godot/`, `builds/`, Unity `Library/`/`Temp/`/`Obj/`, Unreal `Intermediate/`/`Saved/` | `.cursor/skills/` |
-| `.vscode/`, `.idea/`, IDE planning scratch | `.cursorrules` when added |
-| `.cursor_plan/`, `cursor-history/`, `.cursor-tasks.json` | `incubator/`, `katas/` project sources |
-| Blender autosave/numbered backups under `art_assets/` | `art_assets/` master sources (in git; blocked from Agent via `.cursorignore`) |
+| Ignored | Tracked |
+|---------|---------|
+| `.godot/`, `build/`, `builds/`, Unity `Library/`/`Temp/`/`Obj/`, Unreal `Intermediate/`/`Saved/` | `.cursor/rules/`, `.cursor/skills/`, `.cursor/hooks/` |
+| `.vscode/`, `.idea/`, `.cursor/state/` | `incubator/`, `katas/` project sources, `scripts/` |
+| `.cursor_plan/`, `cursor-history/`, `.cursor-tasks.json` | `docs/` |
+| Blender autosave/numbered backups under `art_assets/` | `art_assets/` masters (in git; blocked from Agent via `.cursorignore`) |
 
 ---
 
 ## Current status
 
-- **Done:** three incubator specs, `katas/` structure (godot / unity / unrealengine), `art_assets/` stubs, `github-gh-cli` skill, modular `.cursor/rules/` (`learning-mentor`, `git-branches`, `godot-typing`), this plan.
-- **Not started:** remaining `katas/<engine>/*` projects beyond active work, `art_assets` content, GameLauncher manifest entries for git-gud katas.
-- **Next:** user picks which incubator spec to graduate — plan gym/level, then scaffold `katas/<engine>/NN_<name>/`.
+Status of the **active kata** lives only in [`learning-log.md`](learning-log.md). Do not duplicate a "Next" here.
+
+- **Infra done:** rules/skills/hooks, `scripts/verify_kata.sh`, reusable export CI, `katas/godot/_template/`, pattern registry.
+- **Katas:** `01_evening_news` shipped through v0.2.0; `02_under_ceiba_canopy` scaffolded and in gym; `03` still incubator-only.
+- **Not started:** Unity / Unreal tracks, GameLauncher catalog entries beyond what 01 already registered.

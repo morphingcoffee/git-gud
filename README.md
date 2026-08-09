@@ -14,11 +14,13 @@ Finished exports are launched through the [GameLauncher](https://github.com/morp
 
 ## 📊 Active Katas & Prototypes
 
-| # | Prototype                                                                        | Engine | Technical Focus                                                                                                                                                                                                                                                                                                                              | Status |
-| :--- |:---------------------------------------------------------------------------------|:-------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------| :--- |
-| **01** | [`evening_news`](katas/godot/01_evening_news/) · [spec](incubator/01_evening_news/01_evening_news.md) | Godot  | Audio Server DSP, deviation init + live tuning win, Blender-to-Godot static mesh pipeline                                                                                                                                                                                                                                                                                 | ✅ Active |
-| **02** | [`under_ceiba_canopy`](incubator/02_under_ceiba_canopy/02_under_ceiba_canopy.md) | Godot  | Autonomous 2D route execution (`PathFollow2D`); real-time velocity-to-audio telemetry mapping (angular velocity -> stereo panning, linear velocity -> pitch/RPM); context-based audio state triggers (banana shop pit-stop logic); click-to-verify multi-exit UI validation matrix.                                                          | 🚧 In Incubator |
-| **03** | [`cathode_afterglow`](incubator/03_cathode_afterglow/03_cathode_afterglow.md)    | Godot  | 3D rigid-body projectile physics (`RigidBody3D`) via mouse drag-and-release delta vectors; timed session loops (90-second match constraint) with scoreboard state tracking; 3D spatial audio physics collision matrix (backboard, metallic rim, net swish) to facilitate blind mechanical calibration under a environmental visual blackout. | 🚧 In Incubator |
+| # | Prototype | Engine | Technical Focus | Status |
+| :--- |:---|:-------|:---| :--- |
+| **01** | [`evening_news`](katas/godot/01_evening_news/) · [spec](incubator/01_evening_news/01_evening_news.md) | Godot | Audio Server DSP, deviation init + live tuning win, Blender-to-Godot static mesh pipeline | ✅ Shipped v0.2.0 |
+| **02** | [`under_ceiba_canopy`](katas/godot/02_under_ceiba_canopy/) · [spec](incubator/02_under_ceiba_canopy/02_under_ceiba_canopy.md) | Godot | Autonomous 2D route execution (`PathFollow2D`); velocity→audio telemetry; exit-guess UI | 🚧 Active (gym) |
+| **03** | [`cathode_afterglow`](incubator/03_cathode_afterglow/03_cathode_afterglow.md) | Godot | `RigidBody3D` throws, spatial audio collision matrix, 90s session loop | 🚧 Incubator |
+
+Live agent status (what is **Next**): [`docs/learning-log.md`](docs/learning-log.md).
 
 
 ## 🏛️ Workspace Architecture
@@ -27,10 +29,12 @@ Finished exports are launched through the [GameLauncher](https://github.com/morp
 incubator/     Specs and scope gates (paper only)
 katas/         Runnable engine projects
   godot/       Godot 4.x katas (active)
+    _template/ Golden common/, README, ship checklist
   unity/       Reserved — no projects until Path to CoreCLR
   unrealengine/ Reserved — not started
 art_assets/    Blender, textures, audio masters (engine-agnostic)
 docs/          Architecture notes and changelogs
+scripts/       verify_kata.sh, check_doc_links.sh
 ```
 
 Agent-facing plan: [docs/PLAN.md](docs/PLAN.md).

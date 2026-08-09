@@ -2,7 +2,8 @@
 
 Catalog for designing, scaffolding, and reviewing Godot katas. Not a tutorial — tag rows in specs and READMEs; skills link here instead of duplicating full tables.
 
-Reference implementation: [`katas/godot/01_evening_news/common/`](../katas/godot/01_evening_news/common/).
+Golden scaffold (copy this): [`katas/godot/_template/`](../katas/godot/_template/).
+Worked example of the full ship profile: [`katas/godot/01_evening_news/`](../katas/godot/01_evening_news/).
 
 ---
 
@@ -67,9 +68,9 @@ Detail: [kata-gym-level § Dev vs production](../.cursor/skills/kata-gym-level/S
 
 ## Promotion rules
 
-- **New trap from a kata session** → append row with kata ID; [learn-or-delegate](../.cursor/skills/learn-or-delegate/SKILL.md) Tier B stays a short index (IDs only).
-- **Row exercised in 2+ katas** → candidate to promote API pattern into [godot-typing.mdc](../.cursor/rules/godot-typing.mdc).
-- **Row quizzed wrong twice** → promote trap to Tier A in learn-or-delegate.
+- **New trap from a kata session** → append a row with the kata ID. The quiz picker in [learn-or-delegate](../.cursor/skills/learn-or-delegate/SKILL.md) reads this table directly.
+- **Row exercised in 2+ katas** → candidate to promote an API pattern into [godot-typing.mdc](../.cursor/rules/godot-typing.mdc).
+- **Row quizzed wrong twice** → keep it near the top of this table (or call it out in the kata README traps list) so the picker hits it first.
 - **Rarely delete** — mark deprecated if superseded.
 
 Workflow for new katas: [kata-gym-level § Creating a new kata](../.cursor/skills/kata-gym-level/SKILL.md).
