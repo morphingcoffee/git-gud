@@ -1,31 +1,31 @@
 # Agent handover
 
-Updated: 2026-07-11 · branch: `main` (start `02-under-ceiba-canopy` for kata work)
+Updated: 2026-08-09 · branch: `agent-setup-hardening` (PR) / resume kata on `02-under-ceiba-canopy`
 
 ## Active workstream
 
-- Kata: 02_under_ceiba_canopy — v0.1.0 (not started)
+- Kata: 02_under_ceiba_canopy — gym Path replay in progress (local WIP uncommitted)
 - Mode: Learn
-- Next: gym — Path replay (Subsystem A)
+- Next: gym — Path replay (Subsystem A); also land `agent-setup-hardening` PR
 
 ## This chat was doing
 
-Kata switch from 01 → 02. Graduated incubator spec; scaffolded `katas/godot/02_under_ceiba_canopy/` docs + `.gitignore`.
+Implemented the 15 agent-setup improvements (rules/skills rewrite, hooks, verify_kata, reusable export CI, `_template`, docs sync). Global `~/.cursor/skills/learn-or-delegate` deleted.
 
 ## Resume here
 
-- **01 paused:** v0.2.0 shipped; v0.3.0 not started — resume at [`katas/godot/01_evening_news/learning-log.md`](../katas/godot/01_evening_news/learning-log.md).
-- **02 active:** spec [`incubator/02_under_ceiba_canopy/02_under_ceiba_canopy.md`](../incubator/02_under_ceiba_canopy/02_under_ceiba_canopy.md); kata README + log in `katas/godot/02_under_ceiba_canopy/`.
-- **Scaffold done:** boot / gym / level shells; ship invariants wired.
-- **Gym station 1:** Path replay — car on baked `Path2D`, canopy hidden, no audio/guess UI yet.
+- **Infra PR:** branch `agent-setup-hardening` — review/merge; CI: `check-katas` + dispatched `Export evening_news`.
+- **02 WIP (do not lose):** local uncommitted `gym.gd` / `gym.tscn` / `art/` / `scenes/components/` — stays off the infra commits.
+- **After merge:** `main` pull + delete branch; resume Learn on 02 Path replay. `verify_kata.sh` will fail on WIP until `class_name InfinityCar` on `gym.gd`, leftover `print()`, and `len` shadow are fixed.
 
 ## Do not re-litigate
 
 - git-gud = factory; GameLauncher = launch-only.
 - Prod win/ESC → `quit()`, not boot — route through `Navigator.leave_scene()`.
-- Gym components in `scenes/components/`; gym scenes are thin wrappers only.
-- No player steering during autonomous run (level gate — gym path replay may show car for debug).
+- Quiz/commit gates are mechanical (`.cursor/state/pending-quiz` + hooks).
+- New katas copy `katas/godot/_template/`; do not retype Navigator from the pattern doc.
+- Status lives in `docs/learning-log.md` only.
 
 ## Rollover note
 
-**Start a new chat** for 02 implementation — kata switch. Branch: `02-under-ceiba-canopy` when you branch. Handover is current.
+Infra chunk is in a PR. **Start a new chat** for 02 Path replay after merge (or continue this one for PR review). Branch for kata work: `02-under-ceiba-canopy`.
