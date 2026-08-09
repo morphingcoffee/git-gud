@@ -44,5 +44,6 @@
 ## 📡 Future Expansions (Backlog)
 If this kata is revisited to layer on advanced engine subsystems, the architectural upgrade path is:
 * **Phase 2 (Narrative Re-tune Trigger):** In-world event disrupts the signal (e.g. a kid outside kicks a ball through the window; it hits the TV and knocks the antenna) — static returns, knobs are offset again, player re-tunes for a replay loop.
+* **Polish — knob turn SFX:** Dynamic Gear-Click-like mechanical ticks while the player drags CRT knobs; tick rate follows turn speed; volume (and/or pitch) may scale with drag velocity. Spatial feedback separate from the Bench DSP chain.
 * **Phase 3 (Dynamic Scaling):** Shift from one optimal coordinate to multi-tier or progressive signal degradation between re-tune events.
 * **Phase 4 (Physicalized UI):** Swap basic raycast clicking for full physics-based knob twisting or rigid-body interactions.

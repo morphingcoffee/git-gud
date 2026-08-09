@@ -8,7 +8,30 @@ description: >-
 
 # GitHub Actions (git-gud)
 
-Read this **before** authoring or editing `.github/workflows/`. Reference implementation: [`.github/workflows/export-evening-news.yml`](../../.github/workflows/export-evening-news.yml).
+## Start here
+
+Shipping a new kata? **Do not copy an existing export workflow.** Add a caller:
+
+```yaml
+name: Export under_ceiba_canopy
+on:
+  workflow_dispatch:
+  push:
+    tags: ["under_ceiba_canopy-v*"]
+jobs:
+  export:
+    uses: ./.github/workflows/export-godot-kata.yml
+    with:
+      project_dir: katas/godot/02_under_ceiba_canopy
+      game_id: under_ceiba_canopy
+      app_name: 02_under_ceiba_canopy
+      macos_preset: MacOS Prod
+      windows_preset: Windows Prod
+```
+
+Everything else — runners, import, `mkdir`, export, output verification, packaging, artifact upload — lives in the reusable workflow [`export-godot-kata.yml`](../../../.github/workflows/export-godot-kata.yml). Fix bugs there, once.
+
+Anything else in `.github/workflows/`: read the rest of this file first.
 
 GameLauncher deploy/R2 workflows live in **GameLauncher** — git-gud workflows **build artifacts only**.
 
@@ -82,13 +105,15 @@ Use `shell: bash` on all runners for this step.
 
 ## New workflow checklist
 
-- [ ] Read reference workflow + this skill
+- [ ] Kata export? Use the reusable workflow — caller only (see **Start here**)
 - [ ] Pin `checkout@v7` and `upload-artifact@v7` (or current latest from `gh api`)
 - [ ] Godot: correct runner per platform; `mkdir` before export; verify binaries
-- [ ] `env.PROJECT_DIR` + artifact paths relative to **workspace root**
+- [ ] Paths passed to `upload-artifact` are relative to the **workspace root**, not `working-directory`
 - [ ] `concurrency` group if repeated dispatches should cancel
 - [ ] Triggers: `workflow_dispatch` + optional tag pattern (`evening_news-v*`)
 - [ ] Workflow file on **`main`** before expecting Actions UI / `gh workflow run` without `--ref`
+
+Local dry run before pushing CI changes: `scripts/verify_kata.sh <project_dir>`.
 
 ---
 
@@ -104,11 +129,14 @@ Use `shell: bash` on all runners for this step.
 | `checkout@v4` / `upload-artifact@v4` | **v7** on current GHA runners |
 | R2 secrets / `register_version` in git-gud | Artifacts here; deploy via GameLauncher |
 | Workflow only on feature branch | Merge to `main` or dispatch with `--ref <branch>` |
+| Copy-pasting a whole export workflow per kata | Call `export-godot-kata.yml` with `uses:` |
 
 ---
 
 ## Related
 
 - Ship profile / presets: [kata-gym-level SKILL](../kata-gym-level/SKILL.md) § Dev vs production
+- Reusable workflow: [`export-godot-kata.yml`](../../../.github/workflows/export-godot-kata.yml)
+- Caller example: [`export-evening-news.yml`](../../../.github/workflows/export-evening-news.yml)
 - PR description rules: [git-branches.mdc](../../rules/git-branches.mdc)
 - Inspect runs: [github-gh-cli SKILL](../github-gh-cli/SKILL.md)

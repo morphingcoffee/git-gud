@@ -1,30 +1,31 @@
 # Agent handover
 
-Updated: 2026-07-09 · branch: `01-evening-news`
+Updated: 2026-08-09 · branch: `agent-setup-hardening` (PR) / resume kata on `02-under-ceiba-canopy`
 
 ## Active workstream
 
-- Kata: 01_evening_news — v0.2.0 ship (optional)
+- Kata: 02_under_ceiba_canopy — gym Path replay in progress (local WIP uncommitted)
 - Mode: Learn
-- Next: optional v0.2.0 ship (GameLauncher catalog, tag `evening_news-v0.2.0`, CI export)
+- Next: gym — Path replay (Subsystem A); also land `agent-setup-hardening` PR
 
 ## This chat was doing
 
-Subsystem C materials complete: Poly Haven floor + brick PBR, `room_floor.tres` / `room_wall.tres`, Blender per-face UVs, albedo mood tint, texture attributions. Verify + learning-log + README status update.
+Implemented the 15 agent-setup improvements (rules/skills rewrite, hooks, verify_kata, reusable export CI, `_template`, docs sync). Global `~/.cursor/skills/learn-or-delegate` deleted.
 
 ## Resume here
 
-- **Done:** Subsystem C — `room.glb` UVs, materials, `room.tscn` overrides, `art/textures/ATTRIBUTION.md`.
-- **Ship when ready:** project `config/version` already **0.2.0** — tag, GameLauncher catalog, CI per [`katas/godot/01_evening_news/README.md`](../katas/godot/01_evening_news/README.md).
-- Kata log: [`katas/godot/01_evening_news/learning-log.md`](../katas/godot/01_evening_news/learning-log.md)
+- **Infra PR:** branch `agent-setup-hardening` — review/merge; CI: `check-katas` + dispatched `Export evening_news`.
+- **02 WIP (do not lose):** local uncommitted `gym.gd` / `gym.tscn` / `art/` / `scenes/components/` — stays off the infra commits.
+- **After merge:** `main` pull + delete branch; resume Learn on 02 Path replay. `verify_kata.sh` will fail on WIP until `class_name InfinityCar` on `gym.gd`, leftover `print()`, and `len` shadow are fixed.
 
 ## Do not re-litigate
 
-- Knobs stay procedural in Godot; screen is separate mesh in `crt.glb`.
-- `WorldEnvironment` lives on **level** (`room.tscn`), not `crt.tscn`.
-- Materials authored in Godot (`.tres` overrides), not embedded in glTF.
 - git-gud = factory; GameLauncher = launch-only.
+- Prod win/ESC → `quit()`, not boot — route through `Navigator.leave_scene()`.
+- Quiz/commit gates are mechanical (`.cursor/state/pending-quiz` + hooks).
+- New katas copy `katas/godot/_template/`; do not retype Navigator from the pattern doc.
+- Status lives in `docs/learning-log.md` only.
 
 ## Rollover note
 
-Good point to **start a new chat** for v0.2.0 ship work — handover is current. Branch: `01-evening-news`.
+Infra chunk is in a PR. **Start a new chat** for 02 Path replay after merge (or continue this one for PR review). Branch for kata work: `02-under-ceiba-canopy`.

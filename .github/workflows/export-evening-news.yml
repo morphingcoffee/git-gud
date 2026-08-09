@@ -9,107 +9,16 @@ on:
     tags:
       - "evening_news-v*"
 
-env:
-  GODOT_VERSION: 4.7.0-stable
-  PROJECT_DIR: katas/godot/01_evening_news
-  GAME_ID: evening_news
-
 concurrency:
-  group: export-evening-news-${{ github.workflow }}-${{ github.ref }}
+  group: export-evening-news-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  export-macos:
-    name: macOS universal (MacOS Prod)
-    runs-on: macos-14
-    timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: ${{ env.PROJECT_DIR }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup Godot
-        uses: chickensoft-games/setup-godot@v2
-        with:
-          version: ${{ env.GODOT_VERSION }}
-          include-templates: true
-          use-dotnet: false
-
-      - name: Import project assets
-        run: godot --headless --path . --import --quit-after 5
-
-      - name: Prepare export directory
-        run: mkdir -p build/macos-universal
-
-      - name: Export release
-        run: godot --headless --path . --export-release "MacOS Prod"
-
-      - name: Read project version
-        id: version
-        shell: bash
-        run: |
-          VERSION=$(grep '^config/version=' project.godot | sed -E 's/^config\/version="([^"]+)".*/\1/')
-          echo "value=$VERSION" >> "$GITHUB_OUTPUT"
-
-      - name: Package game.zip
-        run: |
-          cd build/macos-universal
-          ditto -c -k --sequesterRsrc --keepParent 01_evening_news.app game.zip
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: ${{ env.GAME_ID }}-macos-universal-v${{ steps.version.outputs.value }}
-          path: ${{ env.PROJECT_DIR }}/build/macos-universal/game.zip
-          if-no-files-found: error
-
-  export-windows:
-    # Cross-export Windows from Linux (godot-ci pattern) — avoids Windows runner
-    # console binary + rcedit issues (godotengine/godot#82452).
-    name: Windows x64 (Windows Prod)
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: ${{ env.PROJECT_DIR }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup Godot
-        uses: chickensoft-games/setup-godot@v2
-        with:
-          version: ${{ env.GODOT_VERSION }}
-          include-templates: true
-          use-dotnet: false
-
-      - name: Import project assets
-        run: godot --headless --path . --import --quit-after 5
-
-      - name: Prepare export directory
-        run: mkdir -p build/windows-x64
-
-      - name: Export release
-        run: godot --headless --verbose --path . --export-release "Windows Prod"
-
-      - name: Read project version
-        id: version
-        shell: bash
-        run: |
-          VERSION=$(grep '^config/version=' project.godot | sed -E 's/^config\/version="([^"]+)".*/\1/')
-          echo "value=$VERSION" >> "$GITHUB_OUTPUT"
-
-      - name: Package game.zip
-        run: |
-          test -f build/windows-x64/01_evening_news.exe
-          cd build/windows-x64
-          zip -r ../game.zip .
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: ${{ env.GAME_ID }}-windows-x64-v${{ steps.version.outputs.value }}
-          path: ${{ env.PROJECT_DIR }}/build/game.zip
-          if-no-files-found: error
+  export:
+    uses: ./.github/workflows/export-godot-kata.yml
+    with:
+      project_dir: katas/godot/01_evening_news
+      game_id: evening_news
+      app_name: 01_evening_news
+      macos_preset: MacOS Prod
+      windows_preset: Windows Prod

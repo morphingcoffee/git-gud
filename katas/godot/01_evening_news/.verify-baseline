@@ -1,0 +1,10 @@
+# Legacy findings accepted for katas/godot/01_evening_news. Counts may go down, never up.
+# Regenerate: scripts/verify_kata.sh --update-baseline katas/godot/01_evening_news
+katas/godot/01_evening_news/scenes/components/crt/crt.gd	leftover_print	2
+katas/godot/01_evening_news/scenes/components/crt/data_amp.gd	class_name_file	1
+katas/godot/01_evening_news/scenes/components/crt/data_amp.gd	untyped_return	1
+katas/godot/01_evening_news/scenes/components/crt/data_bandpass.gd	class_name_file	1
+katas/godot/01_evening_news/scenes/components/crt/data_bandpass.gd	untyped_return	1
+katas/godot/01_evening_news/scenes/components/crt/data_panner.gd	class_name_file	1
+katas/godot/01_evening_news/scenes/components/crt/data_panner.gd	untyped_return	1
+katas/godot/01_evening_news/scenes/level/room.gd	leftover_print	3

@@ -1,51 +1,64 @@
 # Learning log — 01 Evening News
 
-**Next:** optional v0.2.0 ship (GameLauncher catalog, tag `evening_news-v0.2.0`, CI export)
+**Next:** v0.3.0 — not started (Phase 2 narrative re-tune candidate); ship when ready (tag `evening_news-v0.3.0`, CI export, GameLauncher catalog). Or stay on kata 02.
 
-## Done
+## Done (current)
 
 | Area | State |
 |------|--------|
-| Boot + gym | boot → gym; `crt.tscn` instanced in `dsp_bench.tscn` (camera gym-only) |
-| Audio | `audio/` + attribution; `Bench` → Amplify → BandPass → Panner; default bus layout in project |
-| CRT + DSP | `class_name Crt` in `scenes/components/crt/` — get/set fraction API; bus FX + `SPANS` map/unmap |
-| Gym dev UI | `dsp_bench.gd` + `CanvasLayer`/`Control` sliders; pull init; wires to `Crt` setters |
-| 3D knobs | Reusable `knob.tscn`; drag → fraction → CRT setters; `new_state` syncs gym sliders |
-| Level MVP | `room.tscn` + Subsystem B: detune on enter, progress, win label, 5s → boot |
-| Ship v0.1.0 | GameLauncher catalog; CI export; project version bumped to **0.2.0** post-release |
-| Subsystem C | `crt.blend` + `room.blend`; `crt.glb` + `room.glb` (per-face UVs); `room_floor.tres` / `room_wall.tres` (Poly Haven 1K PBR + albedo tint); surface overrides on `room` instance; `WorldEnvironment` + glow + omni + emissive screen |
+| Ship v0.1.0 / v0.2.0 | GameLauncher catalog; CI export; project version **0.3.0** post-release |
+| Level MVP | `room.tscn` + Subsystem B (detune, win, 5s → boot) + Subsystem C art/lighting |
+| Gym + component API | `crt.tscn` get/set fraction; thin `dsp_bench` wrapper; 3D knobs |
 
 ## Near future (not blocking)
 
 - Narrative re-tune trigger (Phase 2).
+- **Knob turn SFX (polish):** Gear-Click-like ticks while dragging 3D knobs; spatial on knob mesh; must not fight the Bench DSP chain.
 
-## Decisions
+## Decisions (still in force)
 
-- Reusable `crt.tscn`; gym = thin wrapper; **component API** (get/set fraction) — gym UI does not live on CRT.
-- **Gate 1 revised:** live scrubbing is the level loop; Subsystem B = deviation on enter + win validation, not pre-set lockout.
-- `cutoff_hz` not `center_hz`; clamp warning = upstream bug signal.
-- Effect lookup by index OK for single-instance Bench chain; type-scan helper optional later.
-- **Blender 5.1.2** (5.x) for Subsystem C — agent/UI help must use [5.1 manual](https://docs.blender.org/manual/en/5.1/), not 4.5 LTS docs.
-- **Art pipeline:** `.blend` masters in `art_assets/`; export `.glb` once to `katas/godot/…/art/` (no duplicate `exports/` copy required).
-- **Lighting:** `WorldEnvironment` on level only; emission on mesh ≠ Glow — omni/glow are scene-wide, material overrides are per mesh.
-- **Materials in Godot:** textures from Poly Haven 1K ZIP (Diffuse + Rough + Normal GL); Blender UV backdrop only — no shipped Blender materials. `art/textures/ATTRIBUTION.md` for credits (CC0).
-- **Room UVs:** per visible face in Edit Mode (not whole-cube unwrap); finalize dimensions in edit mode + apply scale before unwrap.
+- Reusable `crt.tscn`; gym = thin wrapper; component API (get/set fraction).
+- Live scrubbing is the level loop; Subsystem B = deviation on enter + win validation.
+- Blender 5.1.x for Subsystem C — use the [5.1 manual](https://docs.blender.org/manual/en/5.1/).
+- Art pipeline: `.blend` in `art_assets/`; export `.glb` once into the kata `art/`.
 
 ## Quiz signal
 
-- Bus = isolated FX chain.
-- `get_bus_effect()` → type hint for autocomplete.
-- Slider init: bus FX = source of truth; `_unmap_range` mirrors `_map_range`.
-- `Range.value =` in script emits `value_changed`; init uses `set_value_no_signal`.
-- `$NodePath` infers `Node`; `class_name Crt` + typed `@onready` for gym wiring.
-- Component API: gym pull-init in `_ready()`; no push signal from child CRT.
-- glTF: **Apply Modifiers** bakes bevel into mesh; sharp corners with export settings correct → fix **Blender source**, not re-toggle export.
-- **Emission** brightens a surface; **Glow** (Environment) post-processes bloom on bright pixels.
-- Blender Z-up → glTF/Godot Y-up via exporter **+Y Up** (default).
-- **Editable Children:** material on `Screen` mesh only; omni still lights whole corner.
-- **Albedo Color** multiplies albedo texture (tint for mood); not shine/glow/normal.
-- **UV stretch** = world face aspect ≠ UV island aspect; `StandardMaterial3D` has offset/scale only — no UV rotation.
+- T-range-init, T-node-infer, T-ship-exit, T-static-vs-autoload
+- Bus = isolated FX chain; `get_bus_effect()` type hint; gym pull-init (no push from CRT)
+- Emission ≠ Glow; Editable Children; Albedo Color multiplies texture; UV stretch vs island aspect
+
+<details>
+<summary>Archive — earlier milestones (v0.1 scaffolding detail)</summary>
+
+### Done history
+
+| Area | State |
+|------|--------|
+| Boot + gym | boot → gym; `crt.tscn` in `dsp_bench.tscn` (camera gym-only) |
+| Audio | `Bench` → Amplify → BandPass → Panner |
+| CRT + DSP | `class_name Crt`; bus FX + `SPANS` map/unmap |
+| Gym UI | `CanvasLayer` sliders; pull init |
+| 3D knobs | `knob.tscn`; drag → fraction → CRT |
+| Subsystem C | `crt.glb` / `room.glb`; Poly Haven PBR; WorldEnvironment + glow |
+
+### Decision history
+
+- Gate 1 revised: live scrubbing, not pre-set lockout.
+- `cutoff_hz` not `center_hz`; clamp warning = upstream bug signal.
+- Effect lookup by index OK for single-instance Bench chain.
+- Materials: textures from Poly Haven 1K ZIP; `art/textures/ATTRIBUTION.md`.
+- Room UVs: per visible face; apply scale before unwrap.
+
+### Quiz signal history
+
+- Slider init: bus FX source of truth; `_unmap_range` mirrors `_map_range`.
+- `$NodePath` → `Node`; typed `@onready` via `class_name`.
+- glTF Apply Modifiers bakes bevel; fix Blender source, not export toggles.
+- Blender Z-up → Godot Y-up via exporter **+Y Up**.
+
+</details>
 
 ---
 
-*Append: milestone, commit, quiz gap, kata-specific decision only.*
+*Append: milestone, commit, quiz gap, kata-specific decision only. Keep the open sections under ~100 lines; archive older detail.*

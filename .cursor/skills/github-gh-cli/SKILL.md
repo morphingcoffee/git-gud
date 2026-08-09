@@ -9,6 +9,13 @@ description: >-
 
 # GitHub via gh CLI Only
 
+## Start here
+
+1. Repo already in the workspace? Read it from disk — do not fetch it.
+2. Otherwise use `gh` via the Shell tool: `gh repo view`, `gh api repos/OWNER/REPO/contents/PATH -H "Accept: application/vnd.github.raw"`, `gh pr view`, `gh run view`.
+3. Failure? Run `gh auth status` **without** hiding stderr, fix the query, retry once.
+4. Never fall back to `WebFetch` / `WebSearch` for GitHub content — report the blocker instead.
+
 ## Hard rule
 
 **Never use `WebFetch` or `WebSearch` to read GitHub content** when `gh` can do the job. This includes:

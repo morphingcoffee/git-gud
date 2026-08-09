@@ -1,0 +1,79 @@
+# Cheap feedback loop: conventions + a real Godot parse of every kata.
+# Catches class_name/file mismatches, shadowed builtins, leftover print(), broken
+# doc links, and scripts that do not compile — before a PR merges.
+name: Check katas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: check-katas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conventions:
+    name: Conventions and doc links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Verify kata conventions
+        run: ./scripts/verify_kata.sh
+
+      - name: Check documentation links
+        run: ./scripts/check_doc_links.sh
+
+  discover:
+    name: Discover katas
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      katas: ${{ steps.list.outputs.katas }}
+      any: ${{ steps.list.outputs.any }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: list
+        run: |
+          katas=$(find katas -name project.godot -not -path '*/.godot/*' -exec dirname {} \; | sort | jq -R -s -c 'split("\n") | map(select(length > 0))')
+          echo "katas=$katas" >> "$GITHUB_OUTPUT"
+          [[ "$katas" == "[]" ]] && echo "any=false" >> "$GITHUB_OUTPUT" || echo "any=true" >> "$GITHUB_OUTPUT"
+
+  parse:
+    name: Godot parse (${{ matrix.kata }})
+    needs: discover
+    if: needs.discover.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        kata: ${{ fromJSON(needs.discover.outputs.katas) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read Godot version from project.godot
+        id: godot
+        run: |
+          FEATURE=$(grep -oE '"[0-9]+\.[0-9]+"' "${{ matrix.kata }}/project.godot" | head -1 | tr -d '"')
+          echo "version=${FEATURE}.0-stable" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ steps.godot.outputs.version }}
+          include-templates: false
+          use-dotnet: false
+
+      - name: Import and compile scripts
+        working-directory: ${{ matrix.kata }}
+        run: |
+          godot --headless --path . --import --quit-after 5 2>&1 | tee import.log
+          if grep -qE 'SCRIPT ERROR|Parse Error|Failed to load script' import.log; then
+            echo "::error::Godot reported script errors in ${{ matrix.kata }}"
+            exit 1
+          fi
