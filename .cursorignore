@@ -1,7 +1,9 @@
 # Engine caches & exports (belt-and-suspenders with .gitignore)
 katas/**/.godot/
+katas/**/build/
 katas/**/builds/
 katas/**/export/
+**/*.app/
 katas/unity/**/[Ll]ibrary/
 katas/unity/**/[Tt]emp/
 katas/unity/**/[Oo]bj/
@@ -16,3 +18,6 @@ art_assets/audio/
 
 # Local IDE noise
 .idea/
+
+# Agent runtime state
+.cursor/state/

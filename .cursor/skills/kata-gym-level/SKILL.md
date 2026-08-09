@@ -1,13 +1,24 @@
 ---
 name: kata-gym-level
 description: >-
-  Gym vs Level workflow for git-gud katas. Use when graduating an incubator
-  creating a new kata, incubator graduation, pattern registry, GitHub Actions export
-  CI, or implementing kata mechanics — decide gym stations, build gym or level,
-  stations, build gym or level, and what ships to GameLauncher.
+  Gym vs Level workflow for git-gud katas. Use when graduating an incubator spec,
+  scaffolding a new kata, deciding gym stations, implementing kata mechanics, or
+  working out what ships to GameLauncher.
 ---
 
 # Kata gym and level
+
+## Start here
+
+Scaffolding a new kata:
+
+1. `cp -R katas/godot/_template katas/godot/NN_name` — golden `common/`, README skeleton, ship checklist.
+2. Fill the README from the incubator spec: gym verdict, stations, pattern IDs, trap IDs.
+3. Create the Godot project in the editor (Learn mode — the user does this).
+4. Work the build order below: gym stations → level → ship.
+5. Before every export: `scripts/verify_kata.sh katas/godot/NN_name` and the checklist in `_template/ship-checklist.md`.
+
+Implementing in an existing kata: state `Mode: gym | level` and the target station, then go.
 
 ## Terms
 
@@ -50,6 +61,8 @@ Document the choice in the kata README (`katas/<engine>/NN_<name>/README.md`) wi
 
 ## Godot layout (convention)
 
+Golden copy of this layout: [`katas/godot/_template/`](../../../katas/godot/_template/).
+
 ```text
 katas/godot/NN_name/
   README.md           # gym verdict + pattern IDs + level scope pointer
@@ -66,13 +79,13 @@ katas/godot/NN_name/
 
 Boot flow: dev picker (gym vs level) or separate export presets. Default **GameLauncher export = level**.
 
-Pattern catalog: [`docs/godot-kata-patterns.md`](../../docs/godot-kata-patterns.md). Autoload/layout detail: [godot-typing.mdc](../../rules/godot-typing.mdc).
+Pattern catalog: [`docs/godot-kata-patterns.md`](../../../docs/godot-kata-patterns.md). Autoload/layout detail: [godot-typing.mdc](../../rules/godot-typing.mdc).
 
 ---
 
 ## Dev vs production (ship profile)
 
-| Layer | Dev (F5 / editor) | Production (export preset) |
+| Layer | Dev (run in the Godot editor) | Production (export preset) |
 |-------|-------------------|----------------------------|
 | Main scene | `boot.tscn` (dev picker) | `room.tscn` via `run/main_scene.production` override |
 | Export feature | none | `production` on each ship preset |
@@ -88,28 +101,28 @@ Pattern catalog: [`docs/godot-kata-patterns.md`](../../docs/godot-kata-patterns.
 - Shader baker off for v0.1; ETC2 ASTC on for universal Mac.
 - Main-scene override: Project Settings feature tag (`All` / `+ Add`) or `run/main_scene.production` in `project.godot` — not in Export dialog.
 
-**GameLauncher exit contract** ([`docs/PLAN.md`](../../docs/PLAN.md) § GameLauncher shipping checklist):
+**GameLauncher exit contract** ([`docs/PLAN.md`](../../../docs/PLAN.md) § GameLauncher shipping checklist):
 
 - Launch-only integration: **process exit** = return to launcher.
 - Win must not land in dev boot in prod builds.
 - Mid-run abandon: ESC → `quit()` in prod (or pause menu → quit).
 - Manifest/R2/CI is GameLauncher repo — git-gud ships exportable binaries.
 
-**Git-gud export CI:** [github-actions SKILL](../github-actions/SKILL.md) — reference [`.github/workflows/export-evening-news.yml`](../../.github/workflows/export-evening-news.yml).
+**Git-gud export CI:** [github-actions SKILL](../github-actions/SKILL.md) — reusable workflow [`.github/workflows/export-godot-kata.yml`](../../../.github/workflows/export-godot-kata.yml), caller [`.github/workflows/export-evening-news.yml`](../../../.github/workflows/export-evening-news.yml).
 
 ## Creating a new kata
 
 Run when incubating or scaffolding kata N (e.g. kata 4, 5):
 
-1. Draft incubator spec ([`incubator/template.md`](../../incubator/template.md)) — subsystems A/B/C, gym verdict, exit state, scope gates.
-2. Open [`docs/godot-kata-patterns.md`](../../docs/godot-kata-patterns.md):
+1. Draft incubator spec ([`incubator/template.md`](../../../incubator/template.md)) — subsystems A/B/C, gym verdict, exit state, scope gates.
+2. Open [`docs/godot-kata-patterns.md`](../../../docs/godot-kata-patterns.md):
    - Apply all **Ship invariants**.
    - Tag matching **Pattern IDs** (P-*) per subsystem in spec or kata README.
    - List anticipated **Trap IDs** (T-*) the kata will surface.
 3. Gym decision (yes / thin / skip) + station list.
-4. Scaffold `katas/godot/NN_name/` — `common/`, `scenes/`, export presets stub, `build/` in `.gitignore`.
-5. Create kata README: gym verdict, patterns exercised (IDs), level scope pointer.
-6. Create `learning-log.md` with **Next:**
+4. `cp -R katas/godot/_template katas/godot/NN_name` — golden `common/` (Navigator, FeatureInteractor), README skeleton, `learning-log.md`, ship checklist, `.gitignore`. Copy and adjust scene paths; do not retype these from the pattern doc.
+5. Fill the kata README: gym verdict, patterns exercised (IDs), level scope pointer.
+6. Set **Next:** in `learning-log.md`.
 
 Do not rewrite skills per kata — append new rows to the pattern registry when a kata surfaces a new trap or pattern.
 
@@ -167,4 +180,4 @@ If scope is unclear, ask before coding. Scope gates in the incubator spec are ha
 
 ## Incubator specs
 
-New specs should fill the **Gym** and **Level** sections in [`incubator/template.md`](../../incubator/template.md). Existing specs may be updated when that kata graduates.
+New specs should fill the **Gym** and **Level** sections in [`incubator/template.md`](../../../incubator/template.md). Existing specs may be updated when that kata graduates.

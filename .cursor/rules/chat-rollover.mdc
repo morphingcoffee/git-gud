@@ -29,7 +29,7 @@ Proactive end-of-turn callout — not buried.
 | Major milestone: kata log **Next** rewritten after a completed step | **Offer** (soft) |
 | Incubator spec graduated → gym/level scaffold started | **Yes** |
 | User mentions slowness, “summarized”, or context usage | **Yes** + point to handover |
-| Learn mode with **pending quiz** | **No** — finish quiz first (unless user says skip quiz) |
+| Learn mode with **pending quiz** (`.cursor/state/pending-quiz`) | **No** — finish quiz first (unless user says skip quiz) |
 
 **Standard nudge block:**
 

@@ -10,6 +10,19 @@
       {
         "command": ".cursor/hooks/pre-compact-nudge.sh"
       }
+    ],
+    "preToolUse": [
+      {
+        "command": ".cursor/hooks/guard-godot-files.sh",
+        "matcher": "Write|Edit|MultiEdit",
+        "timeout": 10
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": ".cursor/hooks/quiz-gate.sh",
+        "timeout": 10
+      }
     ]
   }
 }

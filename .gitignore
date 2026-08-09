@@ -15,11 +15,13 @@ Thumbs.db
 *.csproj
 *.code-workspace
 
-# Cursor planning scratch (skills under .cursor/skills/ are tracked)
+# Cursor planning scratch (skills, rules, and hooks under .cursor/ are tracked)
 .cursor_plan/
 cursor-history/
 .cursor-tasks.json
 workspace-state.json
+# Agent runtime state (pending quiz gate) — machine-written, never committed
+.cursor/state/
 
 # ==============================================================================
 # Art assets (Blender backups)

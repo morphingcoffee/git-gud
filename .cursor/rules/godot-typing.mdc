@@ -1,12 +1,14 @@
 ---
-description: Godot 4.x GDScript typing and file-structure conventions for kata projects
-globs: katas/godot/**/*.gd
+description: Godot 4.x GDScript typing, layout, and autoload conventions for kata projects
+globs: katas/godot/**
 alwaysApply: false
 ---
 
 # Godot typing (katas)
 
 Godot 4.x katas only — not Unity or Unreal. Bar: **product-engineering rigor**, not typical gamedev slop.
+
+Mechanical checks in this file are enforced by `scripts/verify_kata.sh` — run it before reviewing a diff or exporting.
 
 ## Typing
 
@@ -36,7 +38,7 @@ Do **not** push Inspector slots on every wrapper (ceremony). Do **not** call `$C
 
 ## Project layout: `common/` vs `scenes/`
 
-Full kata layout: [kata-gym-level SKILL](../../skills/kata-gym-level/SKILL.md). Pattern catalog: [`docs/godot-kata-patterns.md`](../../docs/godot-kata-patterns.md).
+Full kata layout: [kata-gym-level SKILL](../skills/kata-gym-level/SKILL.md). Pattern catalog: [`docs/godot-kata-patterns.md`](../../docs/godot-kata-patterns.md).
 
 ```text
 katas/godot/NN_name/
@@ -58,8 +60,8 @@ katas/godot/NN_name/
 
 | Need | Pattern | Reference |
 |------|---------|-----------|
-| `get_tree()`, scene changes, `await scene_changed`, signals | **Autoload** `extends Node` | `katas/godot/01_evening_news/common/navigation/navigator.gd` |
-| Pure checks, no tree (`OS.has_feature`) | **`class_name` + `static func`** | `katas/godot/01_evening_news/common/features/feature_interactor.gd` |
+| `get_tree()`, scene changes, `await scene_changed`, signals | **Autoload** `extends Node` | `katas/godot/_template/common/navigation/navigator.gd` |
+| Pure checks, no tree (`OS.has_feature`) | **`class_name` + `static func`** | `katas/godot/_template/common/features/feature_interactor.gd` |
 | Scene paths | **`preload()`** (hard fail) or `ResourceLoader.exists` in `_init` | Navigator `_assert_scene_exists` |
 
 ```text
